@@ -1,0 +1,42 @@
+// Mobile-First Viewport & Layout Tokens
+$phone-max-width: 430px;
+$phone-height: 100dvh;
+
+// Color Palette (War Room Dark / Festival Neon Accents)
+$bg-backdrop: #05070d;
+$bg-surface: #0b0f1a;
+$bg-surface-elevated: #131a2b;
+$bg-surface-card: #192238;
+
+$text-primary: #f4f6fb;
+$text-secondary: #a4b0c9;
+$text-muted: #6e7b97;
+
+// Character Signature Colors
+$color-clara: #f59e0b; // Budget & Business (Amber)
+$color-mehdi: #38bdf8; // Tech & Security (Cyan/Sky)
+$color-sonia: #ec4899; // UX & Community (Pink/Magenta)
+
+// Semantic Status Colors
+$status-ok: #22c55e;
+$status-warning: #f97316;
+$status-critical: #ef4444;
+$accent-primary: #8b5cf6;
+
+// Radii & Spacing
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+
+// Motion & Easing
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$duration-fast: 180ms;
+$duration-base: 300ms;
+$duration-slow: 480ms;

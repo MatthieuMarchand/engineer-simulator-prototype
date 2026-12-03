@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Fin 4 — File d'attente interminable">
+  <defs>
+    <linearGradient id="sc-f4-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e1842"/>
+      <stop offset="48%" stop-color="#853b3c"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="sc-f4-dune1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="sc-f4-dune2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#3b1219"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Scorching Amber Desert Twilight Sky -->
+  <rect width="800" height="420" fill="url(#sc-f4-sky)"/>
+  <!-- Giant Setting Sun -->
+  <circle cx="400" cy="186" r="96" fill="#fef08a" fill-opacity="0.82"/>
+  <circle cx="400" cy="186" r="130" fill="#fbbf24" fill-opacity="0.22"/>
+
+  <!-- Rolling Desert Dunes -->
+  <path d="M0 248 Q200 184 420 244 T800 228 L800 420 L0 420 Z" fill="url(#sc-f4-dune1)"/>
+  <path d="M0 296 Q240 246 470 302 T800 282 L800 420 L0 420 Z" fill="url(#sc-f4-dune2)"/>
+
+  <!-- Stylized Cactus Silhouettes ("La Traversée du Désert") -->
+  <g fill="#2b0e18">
+    <path d="M98 286 L98 228 C98 220 110 220 110 228 L110 286 Z"/>
+    <path d="M98 256 L82 256 C78 256 78 240 84 240 L84 248 L98 248 Z"/>
+    <path d="M110 248 L124 248 C128 248 128 232 122 232 L122 240 L110 240 Z"/>
+
+    <path d="M700 278 L700 236 C700 230 708 230 708 236 L708 278 Z"/>
+    <path d="M708 258 L720 258 C724 258 724 246 718 246 L718 252 L708 252 Z"/>
+  </g>
+
+  <!-- Endless Winding Queue Path of Tiny Waiting Silhouettes -->
+  <path d="M-10 388 C140 340 240 330 390 318 C520 308 620 284 718 254" fill="none" stroke="#fde68a" stroke-opacity="0.35" stroke-width="18" stroke-linecap="round"/>
+  <!-- Queue Silhouettes Holding Glowing Phones -->
+  <g fill="#1c0a14">
+    <circle cx="152" cy="336" r="10"/><path d="M138 380 C140 350 164 350 166 380 Z"/>
+    <circle cx="212" cy="328" r="9.5"/><path d="M199 370 C201 342 223 342 225 370 Z"/>
+    <circle cx="270" cy="322" r="9"/><path d="M258 362 C260 336 280 336 282 362 Z"/>
+    <circle cx="326" cy="316" r="8.5"/><path d="M315 354 C317 330 335 330 337 354 Z"/>
+    <circle cx="380" cy="310" r="8"/><path d="M370 346 C372 324 388 324 390 346 Z"/>
+    <circle cx="432" cy="304" r="7.5"/><path d="M423 338 C425 318 439 318 441 338 Z"/>
+    <circle cx="482" cy="296" r="7"/><path d="M474 328 C476 310 488 310 490 328 Z"/>
+    <circle cx="528" cy="288" r="6.5"/><path d="M521 318 C523 302 533 302 535 318 Z"/>
+  </g>
+  <!-- Floating SMS / Captcha Bubble Above Waiting Fans -->
+  <g transform="translate(172, 260)">
+    <rect x="0" y="0" width="128" height="32" rx="16" fill="#0f172a" fill-opacity="0.88" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="64" y="20" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SMS EXPIRÉ (4/4)</text>
+  </g>
+
+  <!-- Floating Endless Virtual Queue Progress Card Center-Top -->
+  <g transform="translate(184, 40)">
+    <rect x="0" y="0" width="432" height="148" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="28" y="34" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="800">FILE D'ATTENTE VIRTUELLE — POSITION #142 890</text>
+    <!-- Giant Slow Yellow Progress Bar -->
+    <rect x="28" y="54" width="376" height="24" rx="12" fill="#1e293b"/>
+    <rect x="28" y="54" width="66" height="24" rx="12" fill="#f59e0b"/>
+    <text x="394" y="70" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">14 %</text>
+
+    <text x="28" y="114" fill="#ffffff" font-family="ui-monospace, monospace" font-size="24" font-weight="900">ATTENTE : 2H45</text>
+    <rect x="266" y="92" width="138" height="30" rx="15" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="335" y="111" text-anchor="middle" fill="#86efac" font-family="ui-monospace, monospace" font-size="10" font-weight="800">0 BUG • 0 BOT</text>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Clara Vasseur — Expression tendue">
+  <defs>
+    <linearGradient id="cl-t-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140c1f"/>
+      <stop offset="55%" stop-color="#3b1224"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <radialGradient id="cl-t-halo" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#f97316" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cl-t-skin" x1="30%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#f2c4a8"/>
+      <stop offset="65%" stop-color="#dfa281"/>
+      <stop offset="100%" stop-color="#c37f5d"/>
+    </linearGradient>
+    <linearGradient id="cl-t-hair" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3c1e18"/>
+      <stop offset="55%" stop-color="#23100e"/>
+      <stop offset="100%" stop-color="#110606"/>
+    </linearGradient>
+    <linearGradient id="cl-t-blazer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="60%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <clipPath id="cl-t-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cl-t-frame)">
+    <!-- Tense Alert Background -->
+    <rect width="240" height="240" fill="url(#cl-t-bg)"/>
+    <circle cx="120" cy="106" r="96" fill="url(#cl-t-halo)"/>
+    <!-- Sharp Financial Alert Graph Line in Background -->
+    <polyline points="12,175 56,162 94,168 136,120 176,82 228,34" fill="none" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2.5"/>
+    <circle cx="176" cy="82" r="4" fill="#ef4444" fill-opacity="0.6"/>
+    <path d="M18 36 L68 36 M18 46 L52 46" stroke="#fca5a5" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Back Hair -->
+    <path d="M72 96 C64 128 65 160 75 176 C89 184 151 184 165 176 C175 160 176 128 168 96 C164 57 146 41 120 41 C94 41 76 57 72 96 Z" fill="url(#cl-t-hair)"/>
+
+    <!-- Shoulders & Blazer (tighter, tense) -->
+    <path d="M36 244 C41 198 63 177 92 172 L120 182 L148 172 C177 177 199 198 204 244 Z" fill="url(#cl-t-blazer)"/>
+    <path d="M94 173 L120 226 L146 173 L135 168 L105 168 Z" fill="#fef3c7"/>
+    <path d="M92 172 L106 168 L119 218 L101 206 L86 196 Z" fill="#d97706"/>
+    <path d="M148 172 L134 168 L121 218 L139 206 L154 196 Z" fill="#6b220c"/>
+    <path d="M107 177 Q120 192 133 177" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-opacity="0.7"/>
+    <circle cx="120" cy="187" r="2.6" fill="#f59e0b"/>
+
+    <!-- Neck -->
+    <path d="M106 148 L106 175 C106 181 134 181 134 175 L134 148 Z" fill="url(#cl-t-skin)"/>
+    <path d="M106 150 Q120 165 134 150 L134 162 Q120 172 106 162 Z" fill="#8f4a33" fill-opacity="0.5"/>
+
+    <!-- Ears -->
+    <ellipse cx="81" cy="116" rx="6" ry="10" fill="#d99a78"/>
+    <ellipse cx="159" cy="116" rx="6" ry="10" fill="#cf8f6d"/>
+    <circle cx="80" cy="126" r="4" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+    <circle cx="160" cy="126" r="4" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+
+    <!-- Face -->
+    <path d="M83 96 C83 68 99 54 120 54 C141 54 157 68 157 96 C157 126 142 155 120 157 C98 155 83 126 83 96 Z" fill="url(#cl-t-skin)"/>
+    <!-- Red Alert Rim Light on right cheek -->
+    <path d="M154 96 C154 124 141 148 125 154" fill="none" stroke="#fca5a5" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Furrowed Brow + Vertical Crease -->
+    <path d="M93 95 Q104 97 114 101" fill="none" stroke="#24100d" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M147 95 Q136 97 126 101" fill="none" stroke="#24100d" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M118 96 L118 101 M122 96 L122 101" stroke="#a66144" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- Narrowed Sharp Eyes -->
+    <g>
+      <path d="M95 108 Q103.5 104 112 109 Q103.5 113 95 108 Z" fill="#ffffff"/>
+      <circle cx="104" cy="108.5" r="3.8" fill="#3b2219"/>
+      <circle cx="104" cy="108.5" r="1.9" fill="#120907"/>
+      <circle cx="105.6" cy="107.2" r="1.2" fill="#ffffff"/>
+      <path d="M94 107 Q103.5 103 113 108.5" fill="none" stroke="#24100d" stroke-width="2.6" stroke-linecap="round"/>
+
+      <path d="M128 109 Q136.5 104 145 108 Q136.5 113 128 109 Z" fill="#ffffff"/>
+      <circle cx="136" cy="108.5" r="3.8" fill="#3b2219"/>
+      <circle cx="136" cy="108.5" r="1.9" fill="#120907"/>
+      <circle cx="137.6" cy="107.2" r="1.2" fill="#ffffff"/>
+      <path d="M127 108.5 Q136.5 103 146 107" fill="none" stroke="#24100d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M120 108 L117.5 122 Q120 124.5 123 122" fill="none" stroke="#a86446" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tight / Tense Pressed Mouth -->
+    <path d="M108 138 Q120 134 132 138" fill="none" stroke="#882f2f" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M114 142 Q120 140.5 126 142" fill="none" stroke="#b36252" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7"/>
+
+    <!-- Front Hair -->
+    <path d="M77 96 C77 62 96 42 124 42 C150 42 164 60 163 98 C158 76 144 64 128 62 C112 72 95 79 83 96 Z" fill="url(#cl-t-hair)"/>
+    <path d="M98 52 C114 48 134 50 146 61" fill="none" stroke="#6c3426" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.5"/>
+  </g>
+</svg>

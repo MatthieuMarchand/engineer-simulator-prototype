@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Acte 2 — Dashboard sécurité J-10">
+  <defs>
+    <linearGradient id="sc-a2-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040914"/>
+      <stop offset="55%" stop-color="#0a162b"/>
+      <stop offset="100%" stop-color="#220c1c"/>
+    </linearGradient>
+    <radialGradient id="sc-a2-cyan" cx="44%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sc-a2-red" cx="80%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-a2-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Cyber Security Canvas -->
+  <rect width="800" height="420" fill="url(#sc-a2-bg)"/>
+  <circle cx="350" cy="210" r="240" fill="url(#sc-a2-cyan)"/>
+  <circle cx="640" cy="180" r="220" fill="url(#sc-a2-red)"/>
+
+  <!-- Subtle Technical Grid -->
+  <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="60" x2="800" y2="60"/>
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="100" y1="0" x2="100" y2="420"/>
+    <line x1="200" y1="0" x2="200" y2="420"/>
+    <line x1="300" y1="0" x2="300" y2="420"/>
+    <line x1="400" y1="0" x2="400" y2="420"/>
+    <line x1="500" y1="0" x2="500" y2="420"/>
+    <line x1="600" y1="0" x2="600" y2="420"/>
+    <line x1="700" y1="0" x2="700" y2="420"/>
+  </g>
+
+  <!-- Left Security Console Panel -->
+  <g transform="translate(30, 38)">
+    <rect x="0" y="0" width="224" height="344" rx="14" fill="#0b1324" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.8"/>
+    <rect x="16" y="18" width="84" height="22" rx="11" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1"/>
+    <text x="58" y="33" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LOGS J-10</text>
+    <!-- Live Log Rows -->
+    <g font-family="ui-monospace, monospace" font-size="10">
+      <text x="18" y="68" fill="#94a3b8">[14:01] SCAN /tickets</text>
+      <text x="18" y="92" fill="#f87171">[14:02] BOT_IP 185.44.*</text>
+      <text x="18" y="116" fill="#f87171">[14:02] CHECKOUT 0.4s!</text>
+      <text x="18" y="140" fill="#fbbf24">[14:03] PROXY DETECTED</text>
+      <text x="18" y="164" fill="#38bdf8">[14:04] RULE: PENDING</text>
+    </g>
+    <!-- 2FA / Captcha / Behavioral Mini Cards -->
+    <rect x="16" y="192" width="192" height="58" rx="9" fill="#13223a" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="30" y="214" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11" font-weight="700">BOUCLIER 2FA SMS</text>
+    <rect x="30" y="226" width="150" height="8" rx="4" fill="#0f172a"/>
+    <rect x="30" y="226" width="138" height="8" rx="4" fill="#22c55e"/>
+
+    <rect x="16" y="264" width="192" height="58" rx="9" fill="#13223a" stroke="#a855f7" stroke-opacity="0.45"/>
+    <text x="30" y="286" fill="#f3e8ff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FILTRAGE DISCRET</text>
+    <rect x="30" y="298" width="150" height="8" rx="4" fill="#0f172a"/>
+    <rect x="30" y="298" width="96" height="8" rx="4" fill="#f59e0b"/>
+  </g>
+
+  <!-- Central Holographic Shield & Radar Rings -->
+  <g transform="translate(388, 210)">
+    <circle cx="0" cy="0" r="144" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="0" cy="0" r="106" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="2"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#38bdf8" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Shield Polygon -->
+    <path d="M0 -84 L68 -54 L62 18 C58 58 26 84 0 96 C-26 84 -58 58 -62 18 L-68 -54 Z" fill="url(#sc-a2-shield)" stroke="#38bdf8" stroke-width="3"/>
+    <path d="M0 -64 L48 -42 L44 12 C40 42 18 62 0 72 C-18 62 -40 42 -44 12 L-48 -42 Z" fill="none" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Central Lock Glyph -->
+    <path d="M-16 -6 L-16 -20 C-16 -30 16 -30 16 -20 L16 -6" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-24" y="-8" width="48" height="38" rx="8" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+    <circle cx="0" cy="9" r="5" fill="#082f49"/>
+    <rect x="-2" y="12" width="4" height="10" rx="2" fill="#082f49"/>
+  </g>
+
+  <!-- Incoming Bot Swarm Attack Vectors from Right -->
+  <g stroke="#ef4444" stroke-linecap="round">
+    <path d="M770 86 Q630 100 472 152" fill="none" stroke-width="2.8" stroke-opacity="0.85"/>
+    <path d="M780 176 Q640 182 478 196" fill="none" stroke-width="3.2" stroke-opacity="0.9"/>
+    <path d="M774 268 Q636 254 472 246" fill="none" stroke-width="2.4" stroke-opacity="0.75"/>
+    <path d="M750 344 Q612 310 462 274" fill="none" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+  <!-- Impact Sparks on Shield Edge -->
+  <g fill="#fca5a5">
+    <circle cx="468" cy="154" r="5"/>
+    <circle cx="474" cy="196" r="6" fill="#ef4444"/>
+    <circle cx="468" cy="246" r="4.5"/>
+  </g>
+
+  <!-- Right Alert Card: Scalper Bot Threat -->
+  <g transform="translate(556, 56)">
+    <rect x="0" y="0" width="214" height="146" rx="14" fill="#2a0a14" fill-opacity="0.92" stroke="#ef4444" stroke-width="2"/>
+    <rect x="16" y="16" width="124" height="22" rx="11" fill="#ef4444" fill-opacity="0.25"/>
+    <text x="78" y="31" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, monospace" font-size="10" font-weight="800">ALERTE SCALPERS</text>
+    <text x="18" y="64" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Horizon-Sniper v2</text>
+    <text x="18" y="88" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11">Vitesse : 0,4 sec / pass</text>
+    <text x="18" y="110" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11">Revente : 85 € → 350 €</text>
+    <!-- Mini Bot Icons -->
+    <g transform="translate(18, 122)">
+      <rect x="0" y="0" width="18" height="12" rx="3" fill="#ef4444"/>
+      <circle cx="6" cy="6" r="2" fill="#ffffff"/>
+      <circle cx="12" cy="6" r="2" fill="#ffffff"/>
+      <rect x="26" y="0" width="18" height="12" rx="3" fill="#ef4444" fill-opacity="0.75"/>
+      <circle cx="32" cy="6" r="2" fill="#ffffff"/>
+      <circle cx="38" cy="6" r="2" fill="#ffffff"/>
+      <rect x="52" y="0" width="18" height="12" rx="3" fill="#ef4444" fill-opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- Bottom Right Bot Wave Meter -->
+  <g transform="translate(566, 238)">
+    <rect x="0" y="0" width="204" height="126" rx="14" fill="#0b1324" fill-opacity="0.9" stroke="#f97316" stroke-opacity="0.5" stroke-width="1.8"/>
+    <text x="18" y="28" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10" font-weight="700">REQUÊTES AUTOMATISÉES</text>
+    <rect x="18" y="82" width="18" height="26" rx="3" fill="#38bdf8" fill-opacity="0.5"/>
+    <rect x="44" y="72" width="18" height="36" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="70" y="64" width="18" height="44" rx="3" fill="#f59e0b"/>
+    <rect x="96" y="52" width="18" height="56" rx="3" fill="#f97316"/>
+    <rect x="122" y="42" width="18" height="66" rx="3" fill="#ef4444"/>
+    <rect x="148" y="34" width="18" height="74" rx="3" fill="#dc2626"/>
+    <rect x="174" y="46" width="14" height="62" rx="3" fill="#ef4444" fill-opacity="0.8"/>
+  </g>
+</svg>

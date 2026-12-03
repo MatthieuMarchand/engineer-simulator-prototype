@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Fin 2 — Marché noir et Scalpers">
+  <defs>
+    <linearGradient id="sc-f2-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0818"/>
+      <stop offset="55%" stop-color="#221036"/>
+      <stop offset="100%" stop-color="#3b0a24"/>
+    </linearGradient>
+    <linearGradient id="sc-f2-ticket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="sc-f2-glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Dark Black-Market Backdrop -->
+  <rect width="800" height="420" fill="url(#sc-f2-bg)"/>
+  <circle cx="400" cy="200" r="290" fill="url(#sc-f2-glow)"/>
+
+  <!-- Background Viral Outrage Hashtag Watermark -->
+  <text x="400" y="64" text-anchor="middle" fill="#fda4af" fill-opacity="0.22" font-family="system-ui, sans-serif" font-size="28" font-weight="900" letter-spacing="3">#BOYCOTTHORIZONSOUND</text>
+
+  <!-- Army of Identical Bot Silhouettes in Background -->
+  <g fill="#120c24" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8">
+    <g transform="translate(86, 178)">
+      <rect x="0" y="0" width="86" height="68" rx="14"/>
+      <circle cx="28" cy="34" r="8" fill="#ef4444"/>
+      <circle cx="58" cy="34" r="8" fill="#ef4444"/>
+      <path d="M-12 180 C-4 102 90 102 98 180 Z"/>
+    </g>
+    <g transform="translate(628, 178)">
+      <rect x="0" y="0" width="86" height="68" rx="14"/>
+      <circle cx="28" cy="34" r="8" fill="#ef4444"/>
+      <circle cx="58" cy="34" r="8" fill="#ef4444"/>
+      <path d="M-12 180 C-4 102 90 102 98 180 Z"/>
+    </g>
+  </g>
+
+  <!-- Central Master Scalper Bot Figure -->
+  <g transform="translate(316, 114)">
+    <!-- Antenna -->
+    <line x1="84" y1="-22" x2="84" y2="0" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="84" cy="-26" r="7" fill="#ef4444"/>
+    <!-- Bot Head -->
+    <rect x="16" y="0" width="136" height="104" rx="22" fill="#0f172a" stroke="#f43f5e" stroke-width="3"/>
+    <rect x="32" y="24" width="104" height="44" rx="12" fill="#1e1036"/>
+    <!-- Glowing Crimson Eyes -->
+    <rect x="46" y="38" width="26" height="14" rx="7" fill="#ef4444"/>
+    <rect x="96" y="38" width="26" height="14" rx="7" fill="#ef4444"/>
+    <text x="84" y="88" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11" font-weight="800">0.4s SNIPER</text>
+    <!-- Shoulders -->
+    <path d="M-24 270 C-14 156 182 156 192 270 Z" fill="#131026" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+
+  <!-- Snatched Golden Festival Tickets Flipped to 350€ -->
+  <g transform="translate(132, 92) rotate(-14)">
+    <rect x="0" y="0" width="176" height="84" rx="12" fill="url(#sc-f2-ticket)"/>
+    <circle cx="0" cy="42" r="10" fill="#180c28"/>
+    <circle cx="176" cy="42" r="10" fill="#180c28"/>
+    <text x="20" y="28" fill="#451a03" font-family="system-ui, sans-serif" font-size="11" font-weight="900">HORIZON PASS</text>
+    <text x="20" y="58" fill="#78350f" font-family="ui-monospace, monospace" font-size="18" font-weight="800" text-decoration="line-through">85 €</text>
+    <rect x="82" y="34" width="76" height="32" rx="8" fill="#dc2626"/>
+    <text x="120" y="56" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="16" font-weight="900">350 €</text>
+  </g>
+
+  <g transform="translate(492, 104) rotate(12)">
+    <rect x="0" y="0" width="176" height="84" rx="12" fill="url(#sc-f2-ticket)"/>
+    <circle cx="0" cy="42" r="10" fill="#2c0c2a"/>
+    <circle cx="176" cy="42" r="10" fill="#2c0c2a"/>
+    <text x="20" y="28" fill="#451a03" font-family="system-ui, sans-serif" font-size="11" font-weight="900">REVENTE ×4</text>
+    <text x="20" y="58" fill="#78350f" font-family="ui-monospace, monospace" font-size="18" font-weight="800" text-decoration="line-through">85 €</text>
+    <rect x="82" y="34" width="76" height="32" rx="8" fill="#dc2626"/>
+    <text x="120" y="56" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="16" font-weight="900">350 €</text>
+  </g>
+
+  <!-- Bottom Ticker Banner -->
+  <rect x="190" y="348" width="420" height="42" rx="21" fill="#0f172a" fill-opacity="0.92" stroke="#f43f5e" stroke-width="2"/>
+  <text x="400" y="374" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="13" font-weight="800">10H06 • 12 000 PLACES DÉJÀ AU MARCHÉ NOIR</text>
+</svg>

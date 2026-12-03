@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Sonia Diallo — Expression panique">
+  <defs>
+    <linearGradient id="so-p-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19081f"/>
+      <stop offset="50%" stop-color="#58122f"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <radialGradient id="so-p-halo" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.48"/>
+      <stop offset="68%" stop-color="#be123c" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#be123c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="so-p-skin" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#9e5e3e"/>
+      <stop offset="60%" stop-color="#7d432a"/>
+      <stop offset="100%" stop-color="#582c1a"/>
+    </linearGradient>
+    <linearGradient id="so-p-jacket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b21b6"/>
+      <stop offset="60%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#1e0738"/>
+    </linearGradient>
+    <linearGradient id="so-p-phone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <clipPath id="so-p-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#so-p-frame)">
+    <!-- Bad Buzz / Panic Background -->
+    <rect width="240" height="240" fill="url(#so-p-bg)"/>
+    <circle cx="114" cy="100" r="100" fill="url(#so-p-halo)"/>
+    <!-- Flood of Angry Notifications -->
+    <g fill="#ef4444" fill-opacity="0.8">
+      <rect x="14" y="28" width="52" height="16" rx="8"/>
+      <rect x="20" y="50" width="40" height="14" rx="7" fill-opacity="0.55"/>
+    </g>
+    <text x="23" y="40" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9" font-weight="700">99+ DM !</text>
+    <!-- Vibration Lines near Phone -->
+    <path d="M160 132 Q152 145 158 158 M218 148 Q226 162 218 176" fill="none" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Voluminous Hair -->
+    <g fill="#19101a">
+      <circle cx="114" cy="76" r="46"/>
+      <circle cx="76" cy="86" r="24"/>
+      <circle cx="152" cy="84" r="24"/>
+      <circle cx="68" cy="112" r="20"/>
+      <circle cx="160" cy="110" r="20"/>
+      <circle cx="94" cy="52" r="22"/>
+      <circle cx="136" cy="52" r="22"/>
+    </g>
+
+    <!-- Shoulders & Jacket -->
+    <path d="M28 244 C34 198 56 177 86 172 L114 182 L144 172 C172 177 192 198 198 244 Z" fill="url(#so-p-jacket)"/>
+    <path d="M88 173 L114 234 L140 173 L130 169 L98 169 Z" fill="#f43f5e"/>
+    <path d="M82 173 L96 170 L106 218 L86 206 Z" fill="#6d28d9"/>
+    <path d="M146 173 L132 170 L122 218 L142 206 Z" fill="#4c1d95"/>
+
+    <!-- Neck -->
+    <path d="M101 148 L101 176 C101 182 127 182 127 176 L127 148 Z" fill="url(#so-p-skin)"/>
+    <path d="M101 150 Q114 164 127 150 L127 161 Q114 169 101 161 Z" fill="#3b190d" fill-opacity="0.5"/>
+
+    <!-- Ears & Hoops -->
+    <ellipse cx="77" cy="116" rx="5.5" ry="9" fill="#884a2f"/>
+    <ellipse cx="151" cy="116" rx="5.5" ry="9" fill="#763e26"/>
+    <circle cx="75" cy="129" r="9" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+    <circle cx="153" cy="129" r="9" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+
+    <!-- Face -->
+    <path d="M79 97 C79 70 94 56 114 56 C134 56 149 70 149 97 C149 126 135 154 114 156 C93 154 79 126 79 97 Z" fill="url(#so-p-skin)"/>
+    <!-- Red Phone Glow on Right Jaw -->
+    <path d="M146 102 C145 126 134 146 120 153" fill="none" stroke="#fda4af" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Sweat Drop -->
+    <path d="M84 88 C81 94 81 99 84 99 C87 99 87 94 84 88 Z" fill="#7dd3fc" fill-opacity="0.9"/>
+
+    <!-- Hairline -->
+    <path d="M80 94 C84 74 97 64 114 63 C131 64 144 74 148 94 C142 78 130 70 114 70 C98 70 86 78 80 94 Z" fill="#19101a"/>
+
+    <!-- Worried / Panicked Upward-Inner Brows -->
+    <path d="M87 98 Q96 95 107 89" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M141 98 Q132 95 121 89" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Wide Shocked Eyes -->
+    <g>
+      <ellipse cx="97" cy="108" rx="8.2" ry="7.4" fill="#ffffff"/>
+      <circle cx="98" cy="108" r="3.4" fill="#2b1710"/>
+      <circle cx="98" cy="108" r="1.6" fill="#0d0705"/>
+      <circle cx="99.6" cy="106.4" r="1.4" fill="#ffffff"/>
+
+      <ellipse cx="131" cy="108" rx="8.2" ry="7.4" fill="#ffffff"/>
+      <circle cx="130" cy="108" r="3.4" fill="#2b1710"/>
+      <circle cx="130" cy="108" r="1.6" fill="#0d0705"/>
+      <circle cx="131.6" cy="106.4" r="1.4" fill="#ffffff"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M114 109 L111.5 121 Q114 124 117 121" fill="none" stroke="#5c2f1c" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Panicked Open O/Wavy Mouth -->
+    <path d="M104 139 Q114 130 124 139 Q122 146 114 145 Q106 146 104 139 Z" fill="#3b0510" stroke="#45141a" stroke-width="1.6"/>
+    <path d="M107 137 Q114 134 121 137 Z" fill="#ffffff" fill-opacity="0.9"/>
+
+    <!-- Vibrating Smartphone with Red Alert Notification -->
+    <g transform="translate(166, 136) rotate(4)">
+      <ellipse cx="18" cy="34" rx="30" ry="40" fill="#ef4444" fill-opacity="0.32"/>
+      <rect x="2" y="2" width="38" height="68" rx="8" fill="#0f172a" stroke="#fca5a5" stroke-width="1.8"/>
+      <rect x="6" y="7" width="30" height="58" rx="5" fill="url(#so-p-phone)"/>
+      <!-- Alert Exclamation Badge on Screen -->
+      <circle cx="21" cy="28" r="9" fill="#ffffff"/>
+      <rect x="19.5" y="22" width="3" height="7" rx="1.5" fill="#dc2626"/>
+      <circle cx="21" cy="33" r="1.7" fill="#dc2626"/>
+      <rect x="10" y="44" width="22" height="4" rx="2" fill="#ffffff" fill-opacity="0.8"/>
+      <path d="M-2 36 C-5 36 -5 46 4 46 L10 46 L10 36 Z" fill="#884a2f"/>
+      <path d="M-3 48 C-6 48 -6 57 4 57 L10 57 L10 48 Z" fill="#763e26"/>
+      <path d="M36 42 C44 42 46 56 36 62 L32 62 L32 42 Z" fill="#884a2f"/>
+    </g>
+  </g>
+</svg>

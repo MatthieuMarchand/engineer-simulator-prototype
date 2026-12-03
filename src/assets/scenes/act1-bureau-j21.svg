@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Acte 1 — Bureau agence J-21">
+  <defs>
+    <linearGradient id="sc-a1-wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1338"/>
+      <stop offset="55%" stop-color="#3a1c4a"/>
+      <stop offset="100%" stop-color="#6b2848"/>
+    </linearGradient>
+    <linearGradient id="sc-a1-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="sc-a1-sunbeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sc-a1-desk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c2f34"/>
+      <stop offset="100%" stop-color="#271324"/>
+    </linearGradient>
+    <linearGradient id="sc-a1-poster" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="sc-a1-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Wall -->
+  <rect width="800" height="420" fill="url(#sc-a1-wall)"/>
+
+  <!-- Large Studio Window with Warm Morning Cityscape -->
+  <g transform="translate(36, 30)">
+    <rect x="0" y="0" width="248" height="214" rx="12" fill="#140c24" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="3"/>
+    <rect x="10" y="10" width="228" height="194" rx="6" fill="url(#sc-a1-sky)"/>
+    <!-- Stylized Sun & City Skyline -->
+    <circle cx="176" cy="68" r="34" fill="#fffbeb" fill-opacity="0.8"/>
+    <path d="M10 156 L40 156 L40 120 L74 120 L74 148 L100 148 L100 96 L136 96 L136 140 L166 140 L166 112 L202 112 L202 150 L238 150 L238 204 L10 204 Z" fill="#311644" fill-opacity="0.82"/>
+    <path d="M10 174 L58 174 L58 148 L96 148 L96 170 L146 170 L146 138 L188 138 L188 168 L238 168 L238 204 L10 204 Z" fill="#1e0e30"/>
+    <!-- Window Mullions -->
+    <line x1="124" y1="10" x2="124" y2="204" stroke="#1e1233" stroke-width="6"/>
+    <line x1="10" y1="112" x2="238" y2="112" stroke="#1e1233" stroke-width="6"/>
+  </g>
+
+  <!-- Diagonal Sunlight Shaft Across Studio -->
+  <polygon points="46,244 284,40 590,340 240,420" fill="url(#sc-a1-sunbeam)"/>
+
+  <!-- Festival Poster on Wall ("HORIZON SOUND") -->
+  <g transform="translate(324, 34)">
+    <rect x="0" y="0" width="142" height="186" rx="8" fill="#120921" opacity="0.4" transform="translate(6, 8)"/>
+    <rect x="0" y="0" width="142" height="186" rx="8" fill="url(#sc-a1-poster)"/>
+    <circle cx="71" cy="76" r="38" fill="#2e1065" fill-opacity="0.28"/>
+    <path d="M16 122 Q71 92 126 122 L126 178 L16 178 Z" fill="#1e1036" fill-opacity="0.88"/>
+    <text x="71" y="42" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">HORIZON</text>
+    <text x="71" y="59" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="2">SOUND</text>
+    <text x="71" y="146" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">80 000 PASS</text>
+    <text x="71" y="164" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, monospace" font-size="9" font-weight="700">J-21 • 10H00</text>
+  </g>
+
+  <!-- Architecture Whiteboard on Right -->
+  <g transform="translate(500, 38)">
+    <rect x="0" y="0" width="264" height="174" rx="10" fill="#161b33" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2.5"/>
+    <text x="18" y="28" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ARCHITECTURE • 200K CONNEXIONS</text>
+    <!-- Cloud vs Queue Diagram Sketch -->
+    <g transform="translate(22, 48)">
+      <rect x="0" y="0" width="98" height="54" rx="8" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M32 31 C26 31 24 23 30 21 C32 14 44 13 48 19 C55 18 59 24 55 31 Z" fill="#38bdf8" fill-opacity="0.85"/>
+      <text x="49" y="46" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="9" font-weight="700">CLOUD AUTO</text>
+    </g>
+    <text x="132" y="80" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="800">VS</text>
+    <g transform="translate(148, 48)">
+      <rect x="0" y="0" width="96" height="54" rx="8" fill="#f59e0b" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5"/>
+      <rect x="18" y="18" width="14" height="14" rx="3" fill="#fbbf24"/>
+      <rect x="38" y="18" width="14" height="14" rx="3" fill="#fbbf24" fill-opacity="0.7"/>
+      <rect x="58" y="18" width="14" height="14" rx="3" fill="#fbbf24" fill-opacity="0.4"/>
+      <text x="48" y="46" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="9" font-weight="700">FILE FIXE</text>
+    </g>
+    <!-- Sticky Notes -->
+    <rect x="24" y="118" width="64" height="40" rx="4" fill="#fbbf24" transform="rotate(-2 24 118)"/>
+    <text x="56" y="138" text-anchor="middle" fill="#451a03" font-family="ui-monospace, monospace" font-size="9" font-weight="800">15 000 €</text>
+    <text x="56" y="150" text-anchor="middle" fill="#78350f" font-family="system-ui, sans-serif" font-size="8" font-weight="700">BUDGET MAX</text>
+
+    <rect x="106" y="118" width="68" height="40" rx="4" fill="#fb7185" transform="rotate(2 106 118)"/>
+    <text x="140" y="138" text-anchor="middle" fill="#4c0519" font-family="ui-monospace, monospace" font-size="9" font-weight="800">×5 TRAFIC</text>
+    <text x="140" y="150" text-anchor="middle" fill="#881337" font-family="system-ui, sans-serif" font-size="8" font-weight="700">HYPE TIKTOK</text>
+
+    <rect x="190" y="118" width="56" height="40" rx="4" fill="#38bdf8" transform="rotate(-1 190 118)"/>
+    <text x="218" y="142" text-anchor="middle" fill="#082f49" font-family="ui-monospace, monospace" font-size="10" font-weight="800">J-21</text>
+  </g>
+
+  <!-- Studio Desk Foreground -->
+  <path d="M0 286 L800 286 L800 420 L0 420 Z" fill="url(#sc-a1-desk)"/>
+  <rect x="0" y="286" width="800" height="8" fill="#f59e0b" fill-opacity="0.35"/>
+
+  <!-- Potted Monstera Plant on Left Desk -->
+  <g transform="translate(64, 212)">
+    <path d="M24 72 C10 42 4 18 20 8 C34 0 42 22 36 72 Z" fill="#15803d"/>
+    <path d="M36 72 C52 44 64 24 50 12 C38 2 28 24 30 72 Z" fill="#22c55e"/>
+    <path d="M12 72 L52 72 L46 110 L18 110 Z" fill="#c2410c"/>
+    <rect x="9" y="66" width="46" height="10" rx="4" fill="#ea580c"/>
+  </g>
+
+  <!-- Open Engineer Laptop Center-Left -->
+  <g transform="translate(220, 198)">
+    <!-- Laptop Screen -->
+    <rect x="18" y="0" width="234" height="142" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+    <rect x="28" y="10" width="214" height="122" rx="5" fill="url(#sc-a1-screen)"/>
+    <!-- Glowing Visio Grid Inside Laptop -->
+    <rect x="38" y="20" width="60" height="44" rx="5" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="1.2"/>
+    <rect x="105" y="20" width="60" height="44" rx="5" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="172" y="20" width="60" height="44" rx="5" fill="#ec4899" fill-opacity="0.25" stroke="#f472b6" stroke-width="1.2"/>
+    <!-- Load Graph Bar -->
+    <rect x="38" y="74" width="194" height="48" rx="5" fill="#020617" fill-opacity="0.7"/>
+    <polyline points="48,112 78,108 108,100 138,88 176,92 222,78" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+    <!-- Laptop Base -->
+    <path d="M0 142 L270 142 L254 160 L16 160 Z" fill="#475569"/>
+    <rect x="108" y="145" width="54" height="5" rx="2.5" fill="#94a3b8"/>
+  </g>
+
+  <!-- Steaming Coffee Mug & Sketch Notebook on Right -->
+  <g transform="translate(546, 266)">
+    <!-- Notebook -->
+    <rect x="52" y="28" width="136" height="72" rx="6" fill="#fef3c7" transform="rotate(-6 52 28)"/>
+    <line x1="66" y1="46" x2="162" y2="36" stroke="#d97706" stroke-opacity="0.45" stroke-width="2"/>
+    <line x1="68" y1="60" x2="152" y2="51" stroke="#d97706" stroke-opacity="0.45" stroke-width="2"/>
+    <line x1="70" y1="74" x2="140" y2="67" stroke="#d97706" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Coffee Steam -->
+    <path d="M18 16 Q12 4 20 -6 M30 14 Q24 2 32 -8" fill="none" stroke="#fde68a" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Mug -->
+    <path d="M44 36 C56 36 56 58 44 58" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <rect x="6" y="24" width="40" height="48" rx="8" fill="#f59e0b"/>
+    <ellipse cx="26" cy="26" rx="18" ry="5" fill="#451a03"/>
+  </g>
+</svg>

@@ -1,0 +1,2648 @@
+{
+  "meta": {
+    "id": "horizon-sound-j21",
+    "title": "Horizon Sound : J-21",
+    "subtitle": "Pilote la billetterie d'un grand festival d'été",
+    "version": "1.0.0",
+    "targetDurationMinutes": "4-6",
+    "totalChoices": 4,
+    "totalEndings": 5,
+    "pitch": "Tu es ingénieur(e) dans une petite agence numérique chargée de piloter l'architecture et la mise en ligne de la billetterie d'Horizon Sound. Tu as 3 semaines et 4 arbitrages décisifs pour vendre 80 000 billets à 10h00 pile sans planter, sans enrichir les scalpers, sans ruiner le festival et sans dégoûter les fans.",
+    "keyFigures": {
+      "ticketStock": 80000,
+      "ticketPriceEur": 85,
+      "scalperResalePriceEur": 350,
+      "expectedSimultaneousConnections": 200000,
+      "trafficMultiplier": 5,
+      "budgetMaxEur": 15000,
+      "instaStoryWave": 180000
+    },
+    "lexicon": [
+      {
+        "term": "Cloud élastique / Auto-scaling",
+        "metaphor": "Comme ouvrir automatiquement 50 caisses de supermarché dès qu'un bus arrive — zéro queue, mais on paie chaque caissier à la minute.",
+        "definition": "Infrastructure hébergée chez un fournisseur Cloud qui loue automatiquement des serveurs supplémentaires dès que le trafic monte (facturation à l'usage)."
+      },
+      {
+        "term": "File d'attente virtuelle (Sas)",
+        "metaphor": "Un videur à l'entrée du festival : la salle ne déborde jamais et le coût est fixe, mais les gens piétinent sur le trottoir.",
+        "definition": "Page d'attente en amont qui attribue un numéro d'ordre et fait entrer les acheteurs par petits groupes sur un nombre fixe de serveurs."
+      },
+      {
+        "term": "Scalpers & Bots",
+        "metaphor": "Des programmes qui remplissent un formulaire et paient en 0,4 seconde — un humain au lycée n'a aucune chance contre ça.",
+        "definition": "Revendeurs professionnels utilisant des logiciels automatisés capables d'acheter des centaines de billets en quelques fractions de seconde pour les revendre 4 fois plus cher."
+      },
+      {
+        "term": "Bouclier (2FA SMS / Captcha / Anti-VPN)",
+        "metaphor": "Un contrôle d'identité complet à chaque porte : imparable contre les robots, mais un enfer si tu captes mal dans le métro.",
+        "definition": "Vérifications actives (code reçu par SMS, puzzle visuel, blocage des connexions masquées) prouvant que l'acheteur est humain."
+      },
+      {
+        "term": "Filtrage discret comportemental",
+        "metaphor": "Des caméras discrètes qui repèrent une démarche bizarre : invisible pour les fans, mais les meilleurs robots savent imiter une démarche humaine.",
+        "definition": "Algorithme silencieux qui observe la manière de bouger la souris, de scroller ou de taper pour repérer les robots sans interrompre les vrais humains."
+      },
+      {
+        "term": "Erreur 503 (Service Unavailable)",
+        "metaphor": "La page blanche maudite : trop de monde a frappé à la porte en même temps, tout le système s'est couché.",
+        "definition": "Code d'erreur renvoyé quand un serveur ou une base de données est totalement saturé et ne peut plus répondre aux requêtes."
+      },
+      {
+        "term": "War room",
+        "metaphor": "Écrans de courbes, café froid et notifications qui pleuvent en direct pendant le lancement.",
+        "definition": "Salle (ou visio dédiée) rassemblant les décideurs et techniciens le jour d'un lancement critique pour suivre les écrans de contrôle en temps réel."
+      }
+    ]
+  },
+  "characters": {
+    "clara": {
+      "id": "clara",
+      "firstName": "Clara",
+      "fullName": "Clara Vasseur",
+      "age": 38,
+      "role": "Directrice du festival Horizon Sound",
+      "relation": "Cliente principale",
+      "pillar": "Budget & Image",
+      "color": "#f59e0b",
+      "initials": "CV",
+      "priority": "Tenir le budget serveur (15 000 €), remplir le festival vite, éviter le scandale presse.",
+      "bio": "Fondatrice et directrice générale d'Horizon Sound. Énergique, directe et pragmatique, elle préfère investir dans la scénographie et les artistes plutôt que dans des factures informatiques hors de contrôle.",
+      "catchphrases": [
+        "En français, ça nous coûte combien ?",
+        "On joue la saison entière sur cette matinée.",
+        "Je ne te paie pas pour me rassurer, je te paie pour que ça tienne dans l'enveloppe.",
+        "15 000 euros, c'est déjà le cachet de deux groupes sur la scène B."
+      ]
+    },
+    "mehdi": {
+      "id": "mehdi",
+      "firstName": "Mehdi",
+      "fullName": "Mehdi Benali",
+      "age": 29,
+      "role": "Développeur Senior",
+      "relation": "Ton binôme technique en agence",
+      "pillar": "Technique & Sécurité",
+      "color": "#38bdf8",
+      "initials": "MB",
+      "priority": "Empêcher la panne (503) et bloquer les bots, quitte à brider l'expérience.",
+      "bio": "Développeur backend et spécialiste infrastructure/sécurité. Lucide et un peu cassandre, il incarne le réflexe purement technicien : blinder le système et éliminer tout risque mesurable.",
+      "catchphrases": [
+        "Sur le papier c'est joli, mais en prod à 10h00 ça ne tient pas trois minutes.",
+        "Je te préviens maintenant pour ne pas avoir à te dire \"je te l'avais dit\" demain.",
+        "Les bots, eux, ils n'ont pas besoin de café pour cliquer en 200 millisecondes.",
+        "C'est toi qui arbitres. Si tu signes, je déploie."
+      ]
+    },
+    "sonia": {
+      "id": "sonia",
+      "firstName": "Sonia",
+      "fullName": "Sonia Diallo",
+      "age": 25,
+      "role": "Responsable Communication",
+      "relation": "Ta boussole utilisateur",
+      "pillar": "Expérience Utilisateur (UX)",
+      "color": "#ec4899",
+      "initials": "SD",
+      "priority": "Zéro friction sur mobile, bonheur des fans sur TikTok/X, éviter le bad buzz.",
+      "bio": "Responsable communication digitale et réseaux sociaux d'Horizon Sound. Réactive, empathique et connectée en permanence à la communauté des 16-25 ans.",
+      "catchphrases": [
+        "Attends, regarde ce qui tourne déjà sur TikTok...",
+        "Un lycéen qui a 10 minutes à la récré pour prendre sa place, il ne va pas résoudre trois puzzles !",
+        "Si on coupe le site maintenant, on passe en tendance France en trois minutes — et pas pour de bonnes raisons.",
+        "C'est censé être un moment de fête, pas un dossier de la CAF."
+      ]
+    }
+  },
+  "system": {
+    "initialGauges": {
+      "stabilite": 4,
+      "securite": 3,
+      "experience_budget": 0
+    },
+    "gaugesMeta": {
+      "stabilite": {
+        "code": "STA",
+        "label": "Stabilité",
+        "initial": 4,
+        "min": 0,
+        "max": 9,
+        "hidden": true,
+        "description": "Capacité de l'infrastructure (serveurs + base de données) à encaisser le pic de 10h00 et la vague Instagram de 10h05 sans panne 503."
+      },
+      "securite": {
+        "code": "SEC",
+        "label": "Sécurité",
+        "initial": 3,
+        "min": 0,
+        "max": 7,
+        "hidden": true,
+        "description": "Capacité du dispositif anti-fraude à bloquer les bots de scalpers avant qu'ils ne raflent le stock."
+      },
+      "experience_budget": {
+        "code": "UXB",
+        "label": "Expérience / Budget",
+        "initial": 0,
+        "min": -6,
+        "max": 6,
+        "bipolar": true,
+        "hidden": true,
+        "description": "Jauge bipolaire d'équilibre : positif (+) = confort UX / dérive budgétaire, négatif (-) = rigueur budgétaire / friction UX, zone centrale (-2 à +2) = équilibre optimal."
+      }
+    },
+    "crossings": {
+      "act3": [
+        {
+          "variantId": "3-AA",
+          "label": "Le Bouclier qui chauffe le compteur",
+          "condition": { "choices": { "1": "A", "2": "A" } }
+        },
+        {
+          "variantId": "3-AB",
+          "label": "L'Autoroute à Bots qui fait flamber la facture",
+          "condition": { "choices": { "1": "A", "2": "B" } }
+        },
+        {
+          "variantId": "3-BA",
+          "label": "La File qui bout avant l'ouverture",
+          "condition": { "choices": { "1": "B", "2": "A" } }
+        },
+        {
+          "variantId": "3-BB",
+          "label": "Les Bots cachés dans la File",
+          "condition": { "choices": { "1": "B", "2": "B" } }
+        }
+      ],
+      "act4": [
+        {
+          "priority": 1,
+          "variantId": "4-CRITIQUE",
+          "label": "Surchauffe Serveurs : Crash 503 imminent",
+          "condition": { "gauges": { "stabilite": { "lte": 2 } } }
+        },
+        {
+          "priority": 2,
+          "variantId": "4-BOTS",
+          "label": "Hémorragie Scalpers en Direct",
+          "condition": { "gauges": { "securite": { "lte": 1 } } }
+        },
+        {
+          "priority": 3,
+          "variantId": "4-BUDGET",
+          "label": "Emballement de la Facture Cloud",
+          "condition": { "gauges": { "experience_budget": { "gte": 1 } } }
+        },
+        {
+          "priority": 4,
+          "variantId": "4-FRICTION",
+          "label": "Engorgement & Tempête Réseaux Sociaux",
+          "condition": { "default": true }
+        }
+      ]
+    },
+    "endingRules": [
+      {
+        "priority": 1,
+        "endingId": "FIN_1",
+        "condition": { "gauges": { "stabilite": { "lte": 1 } } }
+      },
+      {
+        "priority": 2,
+        "endingId": "FIN_2",
+        "condition": { "gauges": { "securite": { "lte": 1 } } }
+      },
+      {
+        "priority": 3,
+        "endingId": "FIN_3",
+        "condition": { "gauges": { "experience_budget": { "gte": 3 } } }
+      },
+      {
+        "priority": 4,
+        "endingId": "FIN_4",
+        "condition": { "gauges": { "experience_budget": { "lte": -3 } } }
+      },
+      {
+        "priority": 5,
+        "endingId": "FIN_5",
+        "condition": { "default": true }
+      }
+    ]
+  },
+  "startNodeId": "intro",
+  "nodes": {
+    "intro": {
+      "id": "intro",
+      "act": 0,
+      "type": "narrative",
+      "title": "Introduction : « J-21, Briefing de Lancement »",
+      "timestamp": "J-21 — Lundi, 09h15",
+      "countdownLabel": "J-21",
+      "location": "Écran verrouillé → Visio de lancement Horizon Sound",
+      "blocks": [
+        {
+          "id": "intro_01_notif_ig",
+          "sequence": "0.1",
+          "timestamp": "J-21 — 09h12",
+          "ui": "NOTIFICATION",
+          "source": "Instagram — @horizonsound_off",
+          "text": "🔥 C'EST OFFICIEL. Notre tête d'affiche mondiale débarque cet été. Billetterie ouverte dans 21 jours à 10h00 pile."
+        },
+        {
+          "id": "intro_01_notif_tt",
+          "sequence": "0.1",
+          "timestamp": "J-21 — 09h12",
+          "ui": "NOTIFICATION",
+          "source": "TikTok — Tendance France #2",
+          "text": "142 000 vidéos en 3 heures sur le son #HorizonSound2026."
+        },
+        {
+          "id": "intro_01_narr_1",
+          "sequence": "0.1",
+          "ui": "NARRATION",
+          "text": "Tu as déjà passé une récré à rafraîchir une billetterie à 10h00 en priant pour avoir ta place ? Ce matin, tu passes de l'autre côté de l'écran."
+        },
+        {
+          "id": "intro_01_narr_2",
+          "sequence": "0.1",
+          "ui": "NARRATION",
+          "text": "Tu es ingénieur(e) dans une petite agence numérique. Et ton téléphone vient de vibrer : la visio de crise avec l'équipe du festival démarre."
+        },
+        {
+          "id": "intro_02_visio_header",
+          "sequence": "0.2",
+          "timestamp": "J-21 — 09h15",
+          "ui": "VISIO_EQUIPE",
+          "participants": ["clara", "mehdi", "sonia"],
+          "title": "Réunion de Cadrage — Horizon Sound"
+        },
+        {
+          "id": "intro_02_d1",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "sourire jusqu'aux oreilles, téléphone tendu vers sa webcam",
+          "text": "Attends, regarde ce qui tourne déjà sur TikTok depuis ce matin ! On vient de passer les 180 000 inscrits à l'alerte billetterie."
+        },
+        {
+          "id": "intro_02_d2",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "À 10h00 le jour J, on va facilement taper les 200 000 personnes connectées en même temps. C'est cinq fois plus que l'an dernier !"
+        },
+        {
+          "id": "intro_02_d3",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "coupe en tapotant son stylo, concentrée",
+          "text": "C'est génial pour le festival, Sonia, mais on redescend trente secondes. On a 80 000 billets à 85 €, mis en vente en une seule vague dans 21 jours."
+        },
+        {
+          "id": "intro_02_d4",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "On joue la saison entière sur cette matinée. Et je préviens tout de suite : mon budget informatique est verrouillé à 15 000 €. Pas un euro de plus."
+        },
+        {
+          "id": "intro_02_d5",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "lève les yeux de ses courbes, pince-sans-rire",
+          "text": "Alors j'ai une super nouvelle : le site de l'an dernier est calibré pour 40 000 visites. Si on l'ouvre tel quel à 200 000 personnes, il tient douze secondes avant de mourir."
+        },
+        {
+          "id": "intro_02_d6",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "grimace",
+          "text": "Douze secondes ? Dis-moi que tu blagues, Mehdi... Si le site plante à 10h00, on se fait démolir sur X en trois minutes."
+        },
+        {
+          "id": "intro_02_d7",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Je ne blague jamais avec une base de données. Moi, je peux coder et déployer ce que vous voulez — mais il va falloir trancher sur ce qu'on priorise."
+        },
+        {
+          "id": "intro_02_d8",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "se tourne vers toi à l'écran",
+          "text": "C'est pour ça que tu es là. Mehdi gère le code, Sonia gère la comm', moi je tiens la caisse."
+        },
+        {
+          "id": "intro_02_d9",
+          "sequence": "0.2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Toi, tu es l'ingénieur(e) sur ce lancement. Tu arbitres, et on te suit."
+        },
+        {
+          "id": "intro_03_mission",
+          "sequence": "0.3",
+          "timestamp": "J-21 — 09h25",
+          "ui": "FICHE_MISSION",
+          "title": "MISSION : BILLETTERIE HORIZON SOUND",
+          "metrics": [
+            { "label": "Compte à rebours", "value": "J-21 (Ouverture Jour J à 10h00 pile)", "status": "neutral" },
+            { "label": "Stock", "value": "80 000 billets (85 €)", "status": "neutral" },
+            { "label": "Pic attendu", "value": "~200 000 connexions simultanées (×5)", "status": "warning" },
+            { "label": "Enveloppe technique", "value": "15 000 € max", "status": "neutral" },
+            { "label": "Statut", "value": "Architecture serveurs à définir", "status": "warning" }
+          ]
+        }
+      ],
+      "next": "act1_dilemma"
+    },
+    "act1_dilemma": {
+      "id": "act1_dilemma",
+      "act": 1,
+      "type": "choice",
+      "title": "Acte 1 — J-21 : « Les Fondations du Pas de Tir »",
+      "theme": "Cloud élastique (Auto-scaling) vs File d'attente virtuelle (Serveurs fixes)",
+      "timestamp": "J-21 — Lundi, 09h30",
+      "countdownLabel": "J-21",
+      "blocks": [
+        {
+          "id": "a1_01_visio",
+          "sequence": "1.1",
+          "timestamp": "J-21 — 09h30",
+          "ui": "VISIO_EQUIPE",
+          "participants": ["clara", "mehdi", "sonia"],
+          "title": "Exposé du Dilemme — Architecture"
+        },
+        {
+          "id": "a1_01_d1",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "partage son écran avec deux schémas simples",
+          "text": "En trois semaines, on a deux architectures réalistes. Soit on loue un Cloud élastique, soit on monte une file d'attente virtuelle."
+        },
+        {
+          "id": "a1_01_d2",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "fronce les sourcils",
+          "text": "En français, ça donne quoi — et surtout ça nous coûte combien ?"
+        },
+        {
+          "id": "a1_01_d3",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Le Cloud élastique, c'est comme ouvrir automatiquement 50 caisses de supermarché dès qu'un bus arrive. Zéro queue, le site ne bronche pas... mais tu paies chaque caisse à la minute."
+        },
+        {
+          "id": "a1_01_d4",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "La file d'attente, c'est un videur à l'entrée. On loue un nombre fixe de serveurs, la facture est connue d'avance, et le site fait rentrer les acheteurs par petits groupes."
+        },
+        {
+          "id": "a1_01_d5",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "s'agite aussitôt",
+          "text": "Attends, \"par petits groupes\" ça veut dire 40 minutes devant une barre jaune qui n'avance pas ? Un lycéen qui a 10 minutes à la récré pour prendre sa place, il va péter un câble !"
+        },
+        {
+          "id": "a1_01_d6",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "C'est censé être un moment de fête, pas un dossier de la CAF. Franchement, il nous faut le Cloud élastique."
+        },
+        {
+          "id": "a1_01_d7",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "coupe sec",
+          "text": "Et si le trafic est encore plus gros que prévu, ou que ça dérape ? Avec un Cloud à la minute, ma facture peut doubler sans prévenir."
+        },
+        {
+          "id": "a1_01_d8",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "15 000 euros, c'est déjà le cachet de deux groupes sur la scène B. Avec la file d'attente, au moins, on sait exactement ce qu'on signe."
+        },
+        {
+          "id": "a1_01_d9",
+          "sequence": "1.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "se cale dans sa chaise en te regardant",
+          "text": "Tu as les deux cartes sur la table. C'est toi qui arbitres : si tu signes, je déploie dès cet après-midi."
+        }
+      ],
+      "choice": {
+        "choiceIndex": 1,
+        "ui": "CHOIX_BINAIRE",
+        "contextLabel": "Ton arbitrage (J-21)",
+        "prompt": "Quelle architecture choisis-tu pour encaisser la vague de 10h00 ?",
+        "options": [
+          {
+            "key": "A",
+            "code": "1A",
+            "label": "Déployer un Cloud élastique automatique",
+            "summary": "Les serveurs montent en puissance tout seuls selon le trafic. Zéro attente pour les fans, mais la facture varie en temps réel.",
+            "advocates": ["sonia"],
+            "effects": { "stabilite": 2, "securite": 0, "experience_budget": 2 }
+          },
+          {
+            "key": "B",
+            "code": "1B",
+            "label": "Installer une file d'attente virtuelle stricte",
+            "summary": "Serveurs fixes et budget verrouillé dans les 15 000 €, mais les fans patientent dans un sas avant d'accéder aux billets.",
+            "advocates": ["clara", "mehdi"],
+            "effects": { "stabilite": 0, "securite": 0, "experience_budget": -1 }
+          }
+        ]
+      },
+      "next": "act1_feedback"
+    },
+    "act1_feedback": {
+      "id": "act1_feedback",
+      "act": 1,
+      "type": "feedback",
+      "title": "Acte 1 — Déploiement & Test de Charge",
+      "timestamp": "J-21 → J-11",
+      "countdownLabel": "J-14",
+      "blocks": [
+        {
+          "id": "a1_fb_a_d1",
+          "sequence": "1.3",
+          "timestamp": "J-21 — 09h38",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "lève les deux poings",
+          "text": "Oui ! Merci ! Les fans vont cliquer à 10h00 et arriver direct sur la billetterie, ça va être ultra-propre sur les réseaux."
+        },
+        {
+          "id": "a1_fb_a_d2",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "soupir court, signe le bon de commande",
+          "text": "OK, je te fais confiance. Mais tu gardes un œil collé au compteur Cloud — je n'ai pas de chèque en blanc pour sauver la mise."
+        },
+        {
+          "id": "a1_fb_a_d3",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "note déjà dans son terminal",
+          "text": "Reçu. Côté solidité, on va encaisser un raz-de-marée sans trembler. Par contre, on a intérêt à savoir qui on laisse entrer sur ces serveurs payés à la minute."
+        },
+        {
+          "id": "a1_fb_a_chat",
+          "sequence": "1.3",
+          "timestamp": "J-14 — Lundi, 16h20",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "CHAT_PRO",
+          "channel": "#horizon-lancement",
+          "title": "Déploiement & Test de charge"
+        },
+        {
+          "id": "a1_fb_a_d4",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Test de charge terminé. On vient de balancer 200 000 faux visiteurs simultanés sur la plateforme pendant 15 minutes."
+        },
+        {
+          "id": "a1_fb_a_dash",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DASHBOARD",
+          "title": "RAPPORT TEST DE CHARGE — J-14 (CLOUD ÉLASTIQUE)",
+          "metrics": [
+            { "label": "Pic simulé", "value": "200 000 connexions", "status": "neutral" },
+            { "label": "Temps de réponse moyen", "value": "0,3 seconde", "status": "ok" },
+            { "label": "Erreurs / Plantages", "value": "0 %", "status": "ok" },
+            { "label": "Instances allumées automatiquement", "value": "48 serveurs", "status": "neutral" },
+            { "label": "Coût brûlé sur ces 15 minutes de test", "value": "1 850 €", "status": "warning" }
+          ]
+        },
+        {
+          "id": "a1_fb_a_d5",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "0,3 seconde pour 200 000 personnes ?! C'est plus rapide que mon appli bancaire. Je peux teaser \"zéro bug, zéro attente\" sur Insta ?"
+        },
+        {
+          "id": "a1_fb_a_d6",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Ne t'emballe pas trop vite. Regarde la dernière ligne du rapport avant de poster quoi que ce soit."
+        },
+        {
+          "id": "a1_fb_a_d7",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "répond 20 secondes plus tard",
+          "text": "1 850 € juste pour un quart d'heure de simulation... Si la vente dure une heure au lieu de vingt minutes, on est morts. On surveille ça comme le lait sur le feu."
+        },
+        {
+          "id": "a1_fb_b_d1",
+          "sequence": "1.3",
+          "timestamp": "J-21 — 09h38",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "épaules qui se relâchent aussitôt",
+          "text": "14 200 € devis ferme, tout compris. Là, je peux dormir tranquille et garder ma scène B intacte. Merci d'avoir pensé à la trésorerie."
+        },
+        {
+          "id": "a1_fb_b_d2",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "souffle en faisant la moue",
+          "text": "Bon... j'ai compris le message. Je vais préparer des messages un peu fun sur la page d'attente pour éviter que tout le monde rage dès 10h01."
+        },
+        {
+          "id": "a1_fb_b_d3",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "hoche la tête",
+          "text": "C'est carré. Tant qu'on laisse le sas faire son boulot, nos serveurs fixes tiendront. Mais retiens bien une chose : si on ouvre la porte trop vite le jour J, il n'y a aucun filet derrière."
+        },
+        {
+          "id": "a1_fb_b_chat",
+          "sequence": "1.3",
+          "timestamp": "J-14 — Lundi, 16h20",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "CHAT_PRO",
+          "channel": "#horizon-lancement",
+          "title": "Déploiement & Test de charge"
+        },
+        {
+          "id": "a1_fb_b_d4",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Test de charge terminé. 200 000 faux visiteurs envoyés d'un coup dans le sas virtuel."
+        },
+        {
+          "id": "a1_fb_b_dash",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DASHBOARD",
+          "title": "RAPPORT TEST DE CHARGE — J-14 (FILE D'ATTENTE FIXE)",
+          "metrics": [
+            { "label": "Pic simulé", "value": "200 000 connexions", "status": "neutral" },
+            { "label": "Charge serveurs fixes", "value": "72 %", "status": "ok" },
+            { "label": "Facture engagée", "value": "14 200 € / 15 000 € (verrouillé)", "status": "ok" },
+            { "label": "Temps d'attente estimé (fin de file)", "value": "38 minutes", "status": "warning" }
+          ]
+        },
+        {
+          "id": "a1_fb_b_d5",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Zéro dépassement, serveurs dans le vert. Franchement, c'est exactement ce que j'attendais."
+        },
+        {
+          "id": "a1_fb_b_d6",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "envoie une capture d'écran de la page d'attente sur mobile",
+          "text": "Sauf qu'en fin de file, la barre affiche 38 minutes... J'ai fait tester à mon petit frère en Terminale : au bout de 4 minutes il a voulu fermer l'onglet."
+        },
+        {
+          "id": "a1_fb_b_d7",
+          "sequence": "1.3",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Il fermera moins l'onglet que devant une page blanche. Mais oui, le jour J, il ne faudra pas grand-chose pour que la file s'allonge encore."
+        },
+        {
+          "id": "a1_trans_1",
+          "sequence": "1.4",
+          "timestamp": "J-11 — Jeudi, 22h40",
+          "ui": "NOTIFICATION",
+          "source": "Mehdi (Message direct — 22h40)",
+          "text": "T'es encore réveillé(e) ? Oublie les tests de charge, j'ai un truc beaucoup moins drôle sur les logs de pré-inscription."
+        },
+        {
+          "id": "a1_trans_2",
+          "sequence": "1.4",
+          "timestamp": "J-11 — Jeudi, 22h41",
+          "ui": "NOTIFICATION",
+          "source": "Mehdi (22h41)",
+          "text": "On a des invités qui n'ont rien de lycéens fans d'électro. On fait un point d'urgence demain 14h avec Clara et Sonia."
+        }
+      ],
+      "next": "act2_dilemma"
+    },
+    "act2_dilemma": {
+      "id": "act2_dilemma",
+      "act": 2,
+      "type": "choice",
+      "title": "Acte 2 — J-10 : « Les Loups à la Porte »",
+      "theme": "Bouclier maximal (SMS + Captcha + Anti-VPN) vs Filtrage discret comportemental",
+      "timestamp": "J-10 — Vendredi, 14h00",
+      "countdownLabel": "J-10",
+      "blocks": [
+        {
+          "id": "a2_01_visio",
+          "sequence": "2.1",
+          "timestamp": "J-10 — 14h00",
+          "ui": "VISIO_EQUIPE",
+          "participants": ["clara", "mehdi", "sonia"],
+          "title": "Alerte Scalpers & État du Projet"
+        },
+        {
+          "id": "a2_01_d1",
+          "sequence": "2.1",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "arrive essoufflée, tasse de café à la main",
+          "text": "Mehdi, ton message d'hier soir avait l'air sympa... Qu'est-ce qui se passe sur les pré-inscriptions ?"
+        },
+        {
+          "id": "a2_01_d2",
+          "sequence": "2.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "partage une capture d'écran sombre de logs et d'un groupe Telegram",
+          "text": "Regardez ça. Depuis mardi, on a repéré des milliers de requêtes automatisées qui scannent notre page de billetterie."
+        },
+        {
+          "id": "a2_01_logs",
+          "sequence": "2.1",
+          "ui": "LOGS_ALERTE",
+          "title": "ALERTE SÉCURITÉ — J-10",
+          "metrics": [
+            { "label": "Source détectée", "value": "Groupes privés de revente (scalpers)", "status": "critical" },
+            { "label": "Outil vendu", "value": "Script « Horizon-Sniper v2 » — panier + paiement en 0,4 seconde", "status": "critical" },
+            { "label": "Objectif estimé", "value": "Rafler les pass à 85 € pour les revendre 350 € dès 10h05", "status": "warning" }
+          ]
+        },
+        {
+          "id": "a2_01_d3",
+          "sequence": "2.1",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "choquée",
+          "text": "350 euros le pass ?! Les bots, ils vont littéralement voler les places de nos lycéens avant même qu'ils aient tapé leur numéro de carte !"
+        },
+        {
+          "id": "a2_01_d4",
+          "sequence": "2.1",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "sec",
+          "text": "Les bots, eux, ils n'ont pas besoin de café pour cliquer en 400 millisecondes. Et vu l'architecture qu'on a choisie la semaine dernière, le problème est très concret."
+        },
+        {
+          "id": "a2_01_c1a_d1",
+          "sequence": "2.1",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Avec notre Cloud élastique, c'est double peine : non seulement les bots peuvent vider les billets, mais chaque millier de robots qui bombarde le site va allumer des serveurs... et faire tourner la facture de Clara."
+        },
+        {
+          "id": "a2_01_c1a_d2",
+          "sequence": "2.1",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "se raidit",
+          "text": "Payer du Cloud à prix d'or pour héberger des arnaqueurs ? Hors de question."
+        },
+        {
+          "id": "a2_01_c1b_d1",
+          "sequence": "2.1",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Avec notre file d'attente fixe, les bots vont prendre des milliers de tickets virtuels dès l'ouverture. Ils vont repousser les vrais fans en fin de file et faire monter nos serveurs fixes dans le rouge."
+        },
+        {
+          "id": "a2_01_c1b_d2",
+          "sequence": "2.1",
+          "condition": { "choices": { "1": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "blêmit",
+          "text": "Super... déjà qu'on avait 38 minutes d'attente au test de charge, si des robots prennent la moitié de la queue, on est finis."
+        },
+        {
+          "id": "a2_02_d1",
+          "sequence": "2.2",
+          "timestamp": "J-10 — 14h08",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "OK, on a compris l'urgence. Quelles sont nos options pour les bloquer ?"
+        },
+        {
+          "id": "a2_02_d2",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Option un : je déploie un Bouclier maximal. Code de vérification par SMS obligatoire, puzzle visuel renforcé et blocage strict des VPN et proxies."
+        },
+        {
+          "id": "a2_02_d3",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "C'est un contrôle d'identité complet à chaque porte. Quasi aucun robot ne passe."
+        },
+        {
+          "id": "a2_02_d4",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "lève aussitôt la main",
+          "text": "Attends, stop ! Tu sais combien de lycéens achètent leur place dans le bus, dans le métro ou sur le Wi-Fi du lycée qui passe par un proxy ?"
+        },
+        {
+          "id": "a2_02_d5",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Si le SMS met deux minutes à arriver ou que le puzzle galère sur petit écran, tu vas bloquer de vrais fans !"
+        },
+        {
+          "id": "a2_02_d6",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Et si les acheteurs abandonnent au moment de payer, on ne remplit pas. Tu proposes quoi d'autre, Mehdi ?"
+        },
+        {
+          "id": "a2_02_d7",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "soupir contrôlé",
+          "text": "Option deux : un filtrage discret en arrière-plan. Un algorithme observe en silence la vitesse de frappe et les mouvements sur l'écran pour repérer une démarche de robot."
+        },
+        {
+          "id": "a2_02_d8",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "s'illumine",
+          "text": "Zéro SMS, zéro puzzle, achat bouclé en 15 secondes pour un vrai humain ! C'est exactement ce qu'il nous faut."
+        },
+        {
+          "id": "a2_02_d9",
+          "sequence": "2.2",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "te fixe droit dans les yeux",
+          "text": "Je te préviens maintenant pour ne pas avoir à te dire \"je te l'avais dit\" demain : les meilleurs bots savent imiter une main humaine. À toi de trancher."
+        }
+      ],
+      "choice": {
+        "choiceIndex": 2,
+        "ui": "CHOIX_BINAIRE",
+        "contextLabel": "Ton arbitrage (J-10)",
+        "prompt": "Quel dispositif anti-bots déploies-tu avant le Jour J ?",
+        "options": [
+          {
+            "key": "A",
+            "code": "2A",
+            "label": "Activer le Bouclier maximal (SMS + Captcha + Anti-VPN)",
+            "summary": "Quasi impénétrable pour les scalpers, mais parcours lourd et risqué pour les fans sur mobile ou mauvais réseau.",
+            "advocates": ["mehdi"],
+            "effects": { "stabilite": 0, "securite": 2, "experience_budget": -2 }
+          },
+          {
+            "key": "B",
+            "code": "2B",
+            "label": "Déployer le Filtrage discret comportemental",
+            "summary": "Achat fluide en 15 secondes sans friction visible, mais les bots les plus perfectionnés risquent de contourner le filtre.",
+            "advocates": ["sonia", "clara"],
+            "effects": { "stabilite": -1, "securite": -2, "experience_budget": 1 }
+          }
+        ]
+      },
+      "next": "act2_feedback"
+    },
+    "act2_feedback": {
+      "id": "act2_feedback",
+      "act": 2,
+      "type": "feedback",
+      "title": "Acte 2 — Bêta-test & Montée vers le Jour J",
+      "timestamp": "J-10 → Jour J, 09h44",
+      "countdownLabel": "J-3",
+      "blocks": [
+        {
+          "id": "a2_fb_a_d1",
+          "sequence": "2.4",
+          "timestamp": "J-10 — 14h15",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "petit sourire rare",
+          "text": "Enfin du solide. Les groupes Telegram peuvent mettre leur script à la poubelle, je branche les vérifs SMS et l'anti-VPN ce soir."
+        },
+        {
+          "id": "a2_fb_a_d2",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "soupire et attrape son carnet",
+          "text": "OK... alors je tourne un TikTok d'urgence demain pour prévenir tout le monde : \"Coupez vos VPN, mettez-vous près d'une fenêtre pour capter le SMS.\" On va croiser les doigts."
+        },
+        {
+          "id": "a2_fb_a_d3",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Fais-en un truc clair et rassurant, Sonia. Les fans préfèrent un SMS plutôt que de voir leurs places revendues 350 €."
+        },
+        {
+          "id": "a2_fb_a_chat",
+          "sequence": "2.4",
+          "timestamp": "J-3 — Mercredi, 18h10",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "CHAT_PRO",
+          "channel": "#horizon-lancement",
+          "title": "Bêta-test grandeur nature"
+        },
+        {
+          "id": "a2_fb_a_d4",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Résultats du test bêta : j'ai lancé nos propres scripts de scalpers contre la billetterie. 100 % bloqués à la porte. Zéro intrusion."
+        },
+        {
+          "id": "a2_fb_a_dash",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DASHBOARD",
+          "title": "RAPPORT BÊTA-TEST — J-3 (BOUCLIER MAXIMAL)",
+          "metrics": [
+            { "label": "Bots de test bloqués", "value": "100 %", "status": "ok" },
+            { "label": "Bêta-testeurs humains (50 lycéens)", "value": "41 réussites / 9 blocages", "status": "warning" },
+            { "label": "Causes d'échec humain", "value": "SMS retardé (> 90s), Wi-Fi scolaire détecté comme proxy, puzzle raté sur mobile", "status": "warning" }
+          ]
+        },
+        {
+          "id": "a2_fb_a_d5",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "transfère une capture vocale d'un testeur",
+          "text": "Neuf personnes sur cinquante qui se font jeter alors qu'elles sont vraies ! Sur 200 000 fans samedi matin, faites le calcul..."
+        },
+        {
+          "id": "a2_fb_a_c1b",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "B", "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "ajoute aussitôt",
+          "text": "Et le pire, c'est qu'après avoir poireauté dans la file d'attente, si leur SMS n'arrive pas à temps, ils perdent leur tour ! Ça va chauffer sur X, je vous préviens."
+        },
+        {
+          "id": "a2_fb_a_c1a",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "A", "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Et chaque fois qu'un fan recharge la page parce que son puzzle bugue, ça consomme un peu plus de Cloud. On restera hyper vigilants samedi à 09h45."
+        },
+        {
+          "id": "a2_fb_b_d1",
+          "sequence": "2.4",
+          "timestamp": "J-10 — 14h15",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "applaudit devant sa caméra",
+          "text": "Top ! Zéro prise de tête, pas de code SMS qui se perd dans le métro. Les fans vont boucler leur panier en 15 secondes !"
+        },
+        {
+          "id": "a2_fb_b_d2",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "hoche la tête",
+          "text": "Si l'algo filtre discrètement sans faire fuir les acheteurs, c'est le meilleur des deux mondes."
+        },
+        {
+          "id": "a2_fb_b_d3",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "visage fermé, mais pro",
+          "text": "C'est toi qui décides, je déploie l'algo comportemental. Mais je garde ma console de purge et mes règles d'urgence prêtes pour samedi — j'ai un mauvais pressentiment."
+        },
+        {
+          "id": "a2_fb_b_chat",
+          "sequence": "2.4",
+          "timestamp": "J-3 — Mercredi, 18h10",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "CHAT_PRO",
+          "channel": "#horizon-lancement",
+          "title": "Bêta-test grandeur nature"
+        },
+        {
+          "id": "a2_fb_b_d4",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Retour de nos 50 lycéens bêta-testeurs : 98 % de satisfaction, achat bouclé en 14 secondes de moyenne ! Ils trouvent le site dingue."
+        },
+        {
+          "id": "a2_fb_b_dash",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DASHBOARD",
+          "title": "RAPPORT BÊTA-TEST — J-3 (FILTRAGE DISCRET)",
+          "metrics": [
+            { "label": "Bêta-testeurs humains (50 lycéens)", "value": "49 réussites / 14s moy.", "status": "ok" },
+            { "label": "Bots basiques bloqués", "value": "92 %", "status": "ok" },
+            { "label": "Bots avancés (simulation pro)", "value": "18 % ont passé le filtre", "status": "critical" }
+          ]
+        },
+        {
+          "id": "a2_fb_b_d5",
+          "sequence": "2.4",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "poste juste en dessous, sec",
+          "text": "Et voilà ce que je craignais : 18 % de mes faux scripts avancés ont imité un doigt humain et sont passés sans déclencher d'alerte."
+        },
+        {
+          "id": "a2_fb_b_c1a_1",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "A", "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Je rappelle qu'on est sur du Cloud élastique. Si des milliers de bots avancés passent samedi, non seulement ils piquent les billets, mais Clara paie la facture de leur trafic."
+        },
+        {
+          "id": "a2_fb_b_c1a_2",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "A", "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Tu me fais froid dans le dos, Mehdi... Samedi matin, on ne quitte pas les écrans des yeux."
+        },
+        {
+          "id": "a2_fb_b_c1b_1",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "B", "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Sur nos serveurs fixes, 18 % de bots en plus dans la file d'attente, c'est autant de charge inutile qui peut nous rapprocher dangereusement de la limite samedi."
+        },
+        {
+          "id": "a2_fb_b_c1b_2",
+          "sequence": "2.4",
+          "condition": { "choices": { "1": "B", "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "On verra les vraies courbes samedi à 09h45, Mehdi — pas besoin de paniquer trois jours avant !"
+        },
+        {
+          "id": "a2_trans_cd",
+          "sequence": "2.5",
+          "timestamp": "Jour J — 09h40 → 09h44",
+          "ui": "COMPTE_A_REBOURS",
+          "from": "J-3",
+          "steps": ["J-3", "J-1", "JOUR J — 09h44"],
+          "label": "Entrée en War Room"
+        },
+        {
+          "id": "a2_trans_n1",
+          "sequence": "2.5",
+          "ui": "NARRATION",
+          "text": "Samedi matin. 09h44. Quatre écrans allumés, gobelets de café déjà tièdes, tout le monde connecté dans la war room."
+        },
+        {
+          "id": "a2_trans_n2",
+          "sequence": "2.5",
+          "ui": "NARRATION",
+          "text": "Il reste seize minutes avant l'allumage officiel des 80 000 billets — et les courbes de pré-connexion viennent déjà de décoller."
+        }
+      ],
+      "next": "act3_dilemma"
+    },
+    "act3_dilemma": {
+      "id": "act3_dilemma",
+      "act": 3,
+      "type": "choice",
+      "crossingId": "act3",
+      "title": "Acte 3 — Jour J, 09h45 : « T-15 Minutes »",
+      "theme": "Calibrage pré-ouverture (Scène Pivot n°1)",
+      "timestamp": "Jour J — Samedi, 09h45",
+      "countdownLabel": "T-15 min",
+      "variants": {
+        "3-AA": {
+          "title": "Le Bouclier qui chauffe le compteur",
+          "blocks": [
+            {
+              "id": "a3_aa_dash",
+              "sequence": "3.1",
+              "timestamp": "Jour J — 09h45",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "WAR ROOM — 09h45 (T-15 MIN)",
+              "metrics": [
+                { "label": "Pré-connectés", "value": "124 000", "status": "neutral" },
+                { "label": "Charge Cloud", "value": "38 %", "status": "ok" },
+                { "label": "Bots bloqués", "value": "99,4 %", "status": "ok" },
+                { "label": "Compteur Cloud engagé", "value": "3 400 € (en hausse)", "status": "warning" },
+                { "label": "Réseaux sociaux", "value": "Plaintes SMS / Captcha en hausse", "status": "warning" }
+              ]
+            },
+            {
+              "id": "a3_aa_d1",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "les yeux sur ses courbes vertes",
+              "text": "Côté technique, c'est propre : 124 000 personnes déjà sur la page, les serveurs sont à 38 % et quasi aucun bot ne passe le Bouclier."
+            },
+            {
+              "id": "a3_aa_d2",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "tourne son smartphone vers vous, déjà tendue",
+              "text": "Ouais, sauf que regarde mon fil X ! Des dizaines de lycéens galèrent à recevoir le SMS de pré-vérif et ratent le puzzle trois fois de suite sur mobile."
+            },
+            {
+              "id": "a3_aa_d3",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "pointe un autre écran, sourcils froncés",
+              "text": "Et regardez mon compteur Cloud à droite : 3 400 € déjà consommés avant même 10h00 ! Pourquoi ça monte comme ça si les ventes ne sont pas ouvertes ?"
+            },
+            {
+              "id": "a3_aa_d4",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Parce que chaque fan qui rate son Captcha recharge trois fois la page — et notre Cloud élastique allume de nouveaux serveurs pour encaisser les rechargements."
+            },
+            {
+              "id": "a3_aa_d5",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "text": "Si on ne met pas un plafond sur le Cloud maintenant, on va exploser les 15 000 € dès 10h05."
+            },
+            {
+              "id": "a3_aa_d6",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "text": "Et si tu rajoutes un frein par-dessus des SMS qui rament, on va se prendre un mur sur TikTok avant même d'ouvrir !"
+            }
+          ]
+        },
+        "3-AB": {
+          "title": "L'Autoroute à Bots qui fait flamber la facture",
+          "blocks": [
+            {
+              "id": "a3_ab_dash",
+              "sequence": "3.1",
+              "timestamp": "Jour J — 09h45",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "WAR ROOM — 09h45 (T-15 MIN)",
+              "metrics": [
+                { "label": "Pré-connectés", "value": "168 000 (dont trafic suspect massif)", "status": "warning" },
+                { "label": "Charge Cloud", "value": "64 %", "status": "warning" },
+                { "label": "Activité bots", "value": "ALERTE ROUGE", "status": "critical" },
+                { "label": "Compteur Cloud engagé", "value": "6 200 € (hors budget)", "status": "critical" },
+                { "label": "Réseaux sociaux", "value": "Fans hyper excités, aucune plainte", "status": "ok" }
+              ]
+            },
+            {
+              "id": "a3_ab_d1",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "se lève d'un bond devant son écran",
+              "text": "Alerte rouge ! J'ai des milliers de faux visiteurs qui bombardent déjà la billetterie pour pré-charger les formulaires. Notre filtrage discret les laisse entrer !"
+            },
+            {
+              "id": "a3_ab_d2",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "blêmit en fixant la courbe de facturation",
+              "text": "Attends... le compteur Cloud affiche 6 200 euros alors qu'on n'a pas encore vendu un seul billet ?!"
+            },
+            {
+              "id": "a3_ab_d3",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "sec",
+              "text": "Exactement ce que je craignais : le Cloud allume des dizaines de serveurs en automatique pour répondre à des robots. On paie leur échauffement."
+            },
+            {
+              "id": "a3_ab_d4",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "text": "Il faut durcir le filtre et plafonner le Cloud tout de suite ! Sinon on y laisse la chemise et les scalpers raflent tout à 10h00 !"
+            },
+            {
+              "id": "a3_ab_d5",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "essaie de temporiser",
+              "text": "Attendez ! Sur TikTok tout le monde est ultra-chaud, zéro plainte sur le site. Si on serre l'algo comportemental à l'arrache à 09h45, on risque de bloquer des milliers de vrais fans qui cliquent vite !"
+            },
+            {
+              "id": "a3_ab_d6",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Tu préfères bloquer 5 % de fans pressés ou regarder 40 % des places partir sur le marché noir ?"
+            }
+          ]
+        },
+        "3-BA": {
+          "title": "La File qui bout avant l'ouverture",
+          "blocks": [
+            {
+              "id": "a3_ba_dash",
+              "sequence": "3.1",
+              "timestamp": "Jour J — 09h45",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "WAR ROOM — 09h45 (T-15 MIN)",
+              "metrics": [
+                { "label": "Pré-connectés dans le sas", "value": "131 000", "status": "neutral" },
+                { "label": "Charge serveurs fixes", "value": "45 %", "status": "ok" },
+                { "label": "Bots bloqués", "value": "99,5 %", "status": "ok" },
+                { "label": "Budget engagé", "value": "14 200 € fixe", "status": "ok" },
+                { "label": "Temps d'attente estimé", "value": "45 min — Tendance X : #HorizonGalere", "status": "critical" }
+              ]
+            },
+            {
+              "id": "a3_ba_d1",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "fait défiler son écran, vraiment nerveuse",
+              "text": "Regardez ce qui vient d'apparaître sur X : #HorizonGalere. La file affiche déjà 45 minutes avant 10h00 et les codes SMS mettent deux minutes à arriver !"
+            },
+            {
+              "id": "a3_ba_d2",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "text": "Les fans ont l'impression qu'on les punit d'essayer d'acheter une place. Il faut ouvrir la file et alléger ce Captcha maintenant !"
+            },
+            {
+              "id": "a3_ba_d3",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "regarde le hashtag, tendue",
+              "text": "Côté budget, on est nickel à 14 200 €... mais si ce hashtag monte en tendance France, nos sponsors vont m'appeler avant midi. On ne peut pas desserrer un peu ?"
+            },
+            {
+              "id": "a3_ba_d4",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "tape du doigt sur la courbe CPU",
+              "text": "Doucement. Nos serveurs fixes sont à 45 % uniquement parce que la file régule les entrées et que le Bouclier stoppe les bots."
+            },
+            {
+              "id": "a3_ba_d5",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Je vous rappelle qu'on n'a pas de Cloud élastique derrière. Si on ouvre grand les vannes à 10h00 et que le trafic explose, nos serveurs encaissent le choc en direct."
+            }
+          ]
+        },
+        "3-BB": {
+          "title": "Les Bots cachés dans la File",
+          "blocks": [
+            {
+              "id": "a3_bb_dash",
+              "sequence": "3.1",
+              "timestamp": "Jour J — 09h45",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "WAR ROOM — 09h45 (T-15 MIN)",
+              "metrics": [
+                { "label": "Pré-connectés dans le sas", "value": "175 000", "status": "warning" },
+                { "label": "Charge serveurs fixes", "value": "75 %", "status": "warning" },
+                { "label": "Budget", "value": "14 200 € fixe", "status": "ok" },
+                { "label": "Suspects dans la file", "value": "~38 % de bots estimés", "status": "critical" },
+                { "label": "Réseaux sociaux", "value": "Impatients mais fluides", "status": "neutral" }
+              ]
+            },
+            {
+              "id": "a3_bb_d1",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "perplexe devant son tableau",
+              "text": "Bizarre... Les fans trouvent le site super fluide sans SMS, mais la file vient de prendre vingt minutes d'un coup. Il y a tant de monde que ça ?"
+            },
+            {
+              "id": "a3_bb_d2",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "zoome sur les adresses IP, visage fermé",
+              "text": "Non. Ce sont des fermes de bots. Notre filtrage discret ne les a pas tous arrêtés : ils prennent des milliers de numéros dans la file virtuelle."
+            },
+            {
+              "id": "a3_bb_d3",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Résultat : ils repoussent les vrais fans tout au bout de la queue, et nos serveurs fixes sont déjà à 75 % de charge avant même l'ouverture."
+            },
+            {
+              "id": "a3_bb_d4",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "inquiète",
+              "text": "75 % avant 10h00 ?! Si on laisse rentrer tout ça en bloc dans quinze minutes, le site va tenir ?"
+            },
+            {
+              "id": "a3_bb_d5",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Pas si on accélère la file. Il faut resserrer le débit et durcir le filtrage tout de suite pour éjecter les faux tickets."
+            },
+            {
+              "id": "a3_bb_d6",
+              "sequence": "3.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "text": "Mais si tu resserres la file maintenant, les vrais fans qui attendent déjà depuis 9h30 vont reculer encore plus ! On peut pas plutôt faire passer les gens plus vite ?"
+            }
+          ]
+        }
+      },
+      "choice": {
+        "choiceIndex": 3,
+        "ui": "CHOIX_BINAIRE",
+        "contextLabel": "Ton arbitrage (09h48 — T-12 min)",
+        "prompt": "Quel réglage appliques-tu à chaud avant l'allumage de 10h00 ?",
+        "options": [
+          {
+            "key": "A",
+            "code": "3A",
+            "label": "Protéger le système et la marge",
+            "summaryVariants": [
+              {
+                "condition": { "choices": { "1": "A" } },
+                "text": "Plafonner l'auto-scaling Cloud et durcir le filtrage dès maintenant pour contenir la facture et bloquer les bots."
+              },
+              {
+                "condition": { "choices": { "1": "B" } },
+                "text": "Resserrer le débit de la file d'attente et durcir les contrôles anti-bots pour protéger les serveurs fixes."
+              }
+            ],
+            "advocates": ["mehdi", "clara"],
+            "effects": { "stabilite": 1, "securite": 1, "experience_budget": -1 }
+          },
+          {
+            "key": "B",
+            "code": "3B",
+            "label": "Protéger l'expérience des fans",
+            "summaryVariants": [
+              {
+                "condition": { "choices": { "1": "A" } },
+                "text": "Laisser le Cloud tourner sans plafond et assouplir les vérifications pour une ouverture ultra-fluide à 10h00."
+              },
+              {
+                "condition": { "choices": { "1": "B" } },
+                "text": "Ouvrir plus largement les vannes de la file et garder un parcours souple pour désengorger avant 10h00."
+              }
+            ],
+            "advocates": ["sonia"],
+            "effects": { "stabilite": -2, "securite": -1, "experience_budget": 2 }
+          }
+        ]
+      },
+      "next": "act3_feedback"
+    },
+    "act3_feedback": {
+      "id": "act3_feedback",
+      "act": 3,
+      "type": "feedback",
+      "title": "Acte 3 — Allumage 10h00 & Déclencheur 10h05",
+      "timestamp": "Jour J — 09h50 → 10h05",
+      "countdownLabel": "10h00",
+      "blocks": [
+        {
+          "id": "a3_fb_a_d1",
+          "sequence": "3.3",
+          "condition": { "choices": { "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "tape nerveusement une série de commandes",
+          "text": "Bien reçu. Nouveaux seuils déployés à 09h53. Les voyants repassent sous contrôle juste avant l'ouverture."
+        },
+        {
+          "id": "a3_fb_a_d2",
+          "sequence": "3.3",
+          "condition": { "choices": { "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "serre son téléphone",
+          "text": "OK, je prépare mes messages d'accompagnement sur X. Accrochez-vous, les gens vont sentir le coup de frein dès 10h00."
+        },
+        {
+          "id": "a3_fb_b_d1",
+          "sequence": "3.3",
+          "condition": { "choices": { "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "soulagée",
+          "text": "Merci ! Je tweete direct que tout est fluide pour 10h00. On va leur offrir une super ouverture !"
+        },
+        {
+          "id": "a3_fb_b_d2",
+          "sequence": "3.3",
+          "condition": { "choices": { "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "mâchoire serrée, mains au-dessus du clavier",
+          "text": "OK, vannes ouvertes. Je laisse mes commandes d'urgence prêtes — si ça part en vrille à 10h00, on n'aura pas trente secondes pour réagir."
+        },
+        {
+          "id": "a3_fb_cd",
+          "sequence": "3.3",
+          "ui": "COMPTE_A_REBOURS",
+          "from": "09h59:55",
+          "steps": ["09h59:55", "09h59:58", "10h00:00 — BILLETTERIE OUVERTE"],
+          "label": "Allumage de la billetterie"
+        },
+        {
+          "id": "a3_fb_aaa_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "A", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "souffle",
+          "text": "Le plafond Cloud tient, la facture a arrêté de s'envoler !"
+        },
+        {
+          "id": "a3_fb_aaa_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "A", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Par contre, entre le sas de régulation et les codes SMS, ça grogne sec en commentaires. Les gens trouvent le parcours super lent."
+        },
+        {
+          "id": "a3_fb_aba_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "B", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Bien joué ! Le durcissement du filtre vient d'éjecter les deux tiers des bots qui faisaient chauffer les serveurs !"
+        },
+        {
+          "id": "a3_fb_aba_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "B", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "C'est mieux, mais avec le rush de 10h00, le compteur Cloud grimpe encore très vite... On approche déjà des 11 000 € !"
+        },
+        {
+          "id": "a3_fb_baa_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "A", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "10h03 : zéro bot, serveurs fixes calmes à 52 %, budget intact. Techniquement, c'est un bunker."
+        },
+        {
+          "id": "a3_fb_baa_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "A", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "grimaçante",
+          "text": "Un bunker où la file vient de passer à 1h40 d'attente... Les vidéos de fans furieux commencent déjà à pleuvoir sur TikTok."
+        },
+        {
+          "id": "a3_fb_bba_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "B", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Purée, on a bien fait ! Les faux numéros de file viennent d'être purgés, nos serveurs fixes redescendent à 66 %."
+        },
+        {
+          "id": "a3_fb_bba_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "B", "3": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Les vrais fans avancent enfin dans la file, même si le débit serré fait un peu râler. Pour l'instant, ça tient !"
+        },
+        {
+          "id": "a3_fb_aab_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "A", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "euphorique",
+          "text": "10h03 : déjà 30 000 billets vendus ! Zéro plainte SMS, les fans adorent !"
+        },
+        {
+          "id": "a3_fb_aab_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "A", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "fixe son écran avec angoisse",
+          "text": "Oui, et le Cloud vient de cramer 11 500 € en quatre minutes ! Si le trafic continue comme ça, on explose le budget dans deux minutes !"
+        },
+        {
+          "id": "a3_fb_abb_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "B", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Incroyable, on vend 6 000 billets à la minute ! C'est un record absolu !"
+        },
+        {
+          "id": "a3_fb_abb_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "A", "2": "B", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "coupe brutalement",
+          "text": "Arrête de fêter ça, Sonia ! Les paniers sont validés en 0,4 seconde : ce ne sont pas tes fans, ce sont les scalpers qui vident le stock ! Et la facture Cloud est déjà hors budget !"
+        },
+        {
+          "id": "a3_fb_bab_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "A", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Les gens rentrent enfin vite, le hashtag #HorizonGalere redescend !"
+        },
+        {
+          "id": "a3_fb_bab_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "A", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "tendu à l'extrême",
+          "text": "Sauf que sans le frein de la file, nos serveurs fixes viennent de sauter à 91 % de charge ! Encore une petite vague et la base de données lâche !"
+        },
+        {
+          "id": "a3_fb_bbb_1",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "B", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "voix qui monte d'un cran",
+          "text": "On a un énorme problème ! Les serveurs fixes sont à 95 %, la base commence à ramer... et les bots sont en train d'aspirer les paniers !"
+        },
+        {
+          "id": "a3_fb_bbb_2",
+          "sequence": "3.3",
+          "condition": { "choices": { "1": "B", "2": "B", "3": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Quoi ?! Ça ne fait que quatre minutes qu'on a ouvert !"
+        },
+        {
+          "id": "a3_04_insta",
+          "sequence": "3.4",
+          "timestamp": "Jour J — 10h05",
+          "ui": "NOTIFICATION_ALERTE",
+          "source": "Instagram — Story EN DIRECT de la Tête d'Affiche (12M d'abonnés)",
+          "text": "🔥 « Les places pour Horizon Sound sont EN LIGNE maintenant !! Lien direct juste ici, dépêchez-vous avant qu'il n'y en ait plus 🚀 »"
+        },
+        {
+          "id": "a3_04_d1",
+          "sequence": "3.4",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "les yeux écarquillés sur son téléphone",
+          "text": "Oh non... Elle vient de poster le lien direct en story Instagram sans nous prévenir !"
+        },
+        {
+          "id": "a3_04_d2",
+          "sequence": "3.4",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "les courbes de trafic sortent littéralement du cadre",
+          "text": "+180 000 visiteurs mobiles d'un coup — et la seconde vague de bots attaque en même temps !"
+        }
+      ],
+      "next": "act4_dilemma"
+    },
+    "act4_dilemma": {
+      "id": "act4_dilemma",
+      "act": 4,
+      "type": "choice",
+      "crossingId": "act4",
+      "title": "Acte 4 — Jour J, 10h05 : « Turbulence en Vol »",
+      "theme": "Pilotage de crise en direct (Scène Pivot n°2 — Climax)",
+      "timestamp": "Jour J — Samedi, 10h05",
+      "countdownLabel": "T+5 min",
+      "sharedOpeningBlocks": [
+        {
+          "id": "a4_01_banner",
+          "sequence": "4.1",
+          "timestamp": "Jour J — 10h05",
+          "ui": "ALERTE_CRISE",
+          "title": "TRAFIC ENTRANT : +180 000 MOBILES EN 120 SECONDES"
+        }
+      ],
+      "variants": {
+        "4-CRITIQUE": {
+          "title": "Surchauffe Serveurs : Crash 503 imminent",
+          "blocks": [
+            {
+              "id": "a4_crit_dash",
+              "sequence": "4.1",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "ALERTE CRITIQUE — 10h05",
+              "metrics": [
+                { "label": "CPU Serveurs fixes", "value": "98 % (ROUGE CLIGNOTANT)", "status": "critical" },
+                { "label": "Temps de réponse base de données", "value": "9,4 secondes (Saturation)", "status": "critical" },
+                { "label": "Vague Instagram", "value": "+180 000 visiteurs mobiles", "status": "critical" }
+              ]
+            },
+            {
+              "id": "a4_crit_d1",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "voix tendue à l'extrême, mains rivées au clavier",
+              "text": "On est à 98 % de charge sur nos serveurs fixes ! La base de données met neuf secondes à répondre — encore deux minutes comme ça et tout saute en Erreur 503 !"
+            },
+            {
+              "id": "a4_crit_c2a",
+              "sequence": "4.1",
+              "condition": { "choices": { "2": "A" } },
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Et ce ne sont même pas des bots : le Bouclier les bloque tous. Ce sont 180 000 vrais humains de la story Instagram qui sont en train de coucher nos serveurs fixes !"
+            },
+            {
+              "id": "a4_crit_c2b",
+              "sequence": "4.1",
+              "condition": { "choices": { "2": "B" } },
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "C'est le pire combo possible : les bots pillent déjà les paniers et la vague Instagram vient d'achever notre base de données !"
+            },
+            {
+              "id": "a4_crit_d2",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "paniquée devant son téléphone",
+              "text": "Non, non, on ne peut pas couper le site pile quand la tête d'affiche vient de poster le lien ! Tout Instagram est en train de cliquer dessus !"
+            },
+            {
+              "id": "a4_crit_d3",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Si on ne coupe pas 10 minutes pour vider la pression, c'est le serveur qui va couper tout seul — et pas pour dix minutes !"
+            },
+            {
+              "id": "a4_crit_d4",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "coupe court, regard planté sur toi",
+              "text": "On a dix secondes. Tu coupes en urgence ou tu tentes de tenir en vol ?"
+            }
+          ]
+        },
+        "4-BOTS": {
+          "title": "Hémorragie Scalpers en Direct",
+          "blocks": [
+            {
+              "id": "a4_bots_dash",
+              "sequence": "4.1",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "ALERTE SÉCURITÉ — 10h05",
+              "metrics": [
+                { "label": "Charge Cloud", "value": "71 %", "status": "ok" },
+                { "label": "Vitesse", "value": "6 000 billets / min", "status": "warning" },
+                { "label": "Paniers automatisés (bots)", "value": "54 %", "status": "critical" },
+                { "label": "Facture Cloud en cours", "value": "16 500 € (budget dépassé)", "status": "critical" }
+              ]
+            },
+            {
+              "id": "a4_bots_d1",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "claque son poing sur le bureau",
+              "text": "Regardez les logs de paiement : plus de la moitié des paniers sont bouclés en 0,4 seconde par des scripts ! On vient déjà de perdre 25 000 billets chez les scalpers en cinq minutes !"
+            },
+            {
+              "id": "a4_bots_d2",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "devient livide",
+              "text": "Vingt-cinq mille places ?! Et nos vrais fans arrivent seulement maintenant via la story Instagram... Il ne va plus rien rester pour eux !"
+            },
+            {
+              "id": "a4_bots_d3",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "fixe son écran de facturation",
+              "text": "En plus la facture Cloud vient déjà de franchir les 16 500 € avec la story. On paie des serveurs en or pour enrichir le marché noir !"
+            },
+            {
+              "id": "a4_bots_d4",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "Coupe tout pendant 10 minutes ! Je purge toutes les sessions bots et je bloque leurs plages IP pour sauver ce qui reste du stock !"
+            },
+            {
+              "id": "a4_bots_d5",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "text": "Mais si on ferme le site en pleine story, on perd les vrais fans aussi — limite à un billet par personne en direct, au moins ça reste ouvert !"
+            }
+          ]
+        },
+        "4-BUDGET": {
+          "title": "Emballement de la Facture Cloud",
+          "blocks": [
+            {
+              "id": "a4_bud_dash",
+              "sequence": "4.1",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "ALERTE FACTURATION — 10h05",
+              "metrics": [
+                { "label": "Charge Cloud", "value": "52 %", "status": "ok" },
+                { "label": "Billets vendus", "value": "38 000 / 80 000", "status": "ok" },
+                { "label": "Compteur Cloud atteint", "value": "14 100 € / 15 000 €", "status": "critical" },
+                { "label": "Projection avec la story Insta", "value": "65 000 €+ (CRITIQUE)", "status": "critical" }
+              ]
+            },
+            {
+              "id": "a4_bud_d1",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "brandit son téléphone qui clignote en rouge",
+              "text": "Stop tout le monde ! Mon fournisseur Cloud vient de m'envoyer une alerte critique : on vient de griller 14 100 euros en cinq minutes !"
+            },
+            {
+              "id": "a4_bud_d2",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "voix blanche",
+              "text": "Avec la story Instagram qui débarque, le Cloud est en train d'allumer cent serveurs d'un coup. Si on ne coupe pas l'hémorragie maintenant, on va finir à 65 000 euros — je devrai annuler la scène B cet été !"
+            },
+            {
+              "id": "a4_bud_c2b",
+              "sequence": "4.1",
+              "condition": { "choices": { "2": "B" } },
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "text": "D'autant que la seconde vague de bots attaque en même temps dans la story et gonfle encore la note Cloud. Une pause chirurgicale de 10 minutes règle les deux problèmes d'un coup."
+            },
+            {
+              "id": "a4_bud_d3",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "s'accroche",
+              "text": "Attend, on a déjà vendu presque la moitié des places sans un seul bug ! Si on met un écran de pause maintenant devant 180 000 personnes qui viennent d'Instagram, c'est la panique générale sur les réseaux !"
+            },
+            {
+              "id": "a4_bud_d4",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "text": "Sonia, si le festival perd 50 000 euros ce matin, il n'y aura plus de scène B à filmer cet été. À toi de décider !"
+            }
+          ]
+        },
+        "4-FRICTION": {
+          "title": "Engorgement & Tempête Réseaux Sociaux",
+          "blocks": [
+            {
+              "id": "a4_fric_dash",
+              "sequence": "4.1",
+              "ui": "DASHBOARD_WAR_ROOM",
+              "title": "ALERTE COMMUNAUTÉ — 10h05",
+              "metrics": [
+                { "label": "Serveurs", "value": "58 %", "status": "ok" },
+                { "label": "Bots bloqués", "value": "OK", "status": "ok" },
+                { "label": "Budget engagé", "value": "Sous 15 000 €", "status": "ok" },
+                { "label": "File / Réseaux sociaux", "value": "Explosion des plaintes sur TikTok", "status": "critical" }
+              ]
+            },
+            {
+              "id": "a4_fric_d1",
+              "sequence": "4.1",
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "son téléphone vibre sans interruption",
+              "text": "Regardez TikTok ! Les 180 000 fans de la story viennent de tomber sur notre parcours verrouillé — la barre d'attente est figée et les appels au boycott montent en flèche !"
+            },
+            {
+              "id": "a4_fric_low_1",
+              "sequence": "4.1",
+              "condition": { "gauges": { "experience_budget": { "lte": -3 } } },
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "text": "On était déjà à près de deux heures d'attente avant la story... Là c'est l'émeute dans les commentaires !"
+            },
+            {
+              "id": "a4_fric_low_2",
+              "sequence": "4.1",
+              "condition": { "gauges": { "experience_budget": { "lte": -3 } } },
+              "ui": "DIALOGUE",
+              "speaker": "clara",
+              "stageDirection": "s'inquiète aussi",
+              "text": "Côté budget on est tranquilles, mais l'image du festival est en train de prendre cher."
+            },
+            {
+              "id": "a4_fric_mid_1",
+              "sequence": "4.1",
+              "condition": { "gauges": { "experience_budget": { "gt": -3 } } },
+              "ui": "DIALOGUE",
+              "speaker": "mehdi",
+              "stageDirection": "vérifie ses courbes de près",
+              "text": "Les serveurs tiennent encore, on a une petite marge technique. Par contre, la seconde vague de bots essaie de se glisser dans la story — par prudence, je peux mettre en pause 10 minutes pour tout purger proprement."
+            },
+            {
+              "id": "a4_fric_mid_2",
+              "sequence": "4.1",
+              "condition": { "gauges": { "experience_budget": { "gt": -3 } } },
+              "ui": "DIALOGUE",
+              "speaker": "sonia",
+              "stageDirection": "te supplie du regard",
+              "text": "Pitié, ne coupe pas la vente maintenant ! Si tu rajoutes un écran de maintenance par-dessus la file, les fans vont tout lâcher. Garde le site ouvert et ajuste en direct !"
+            }
+          ]
+        }
+      },
+      "choice": {
+        "choiceIndex": 4,
+        "ui": "CHOIX_BINAIRE_URGENCE",
+        "contextLabel": "Décision finale (10h06)",
+        "prompt": "La vague Instagram frappe la plateforme maintenant. Que fais-tu ?",
+        "options": [
+          {
+            "key": "A",
+            "code": "4A",
+            "label": "Coup d'arrêt technique : Pause de 10 minutes + Purge",
+            "summary": "Geler les ventes 10 minutes pour purger les bots, refroidir les serveurs et bloquer la facture — choc immédiat sur les réseaux sociaux.",
+            "advocates": ["mehdi"],
+            "effects": { "stabilite": 2, "securite": 1, "experience_budget": -2 }
+          },
+          {
+            "key": "B",
+            "code": "4B",
+            "label": "Ajustement en vol sans coupure",
+            "summary": "Garder la billetterie ouverte en limitant à 1 billet par panier et en activant de la capacité d'appoint — fluidité préservée, pression maximale sur les serveurs et la marge.",
+            "advocates": ["sonia"],
+            "effects": { "stabilite": -1, "securite": 0, "experience_budget": 1 }
+          }
+        ]
+      },
+      "next": "act4_resolution"
+    },
+    "act4_resolution": {
+      "id": "act4_resolution",
+      "act": 4,
+      "type": "resolution",
+      "title": "Acte 4 — Résolution en Direct & Bascule",
+      "timestamp": "Jour J — 10h06 → Fin de vente",
+      "countdownLabel": "EN DIRECT",
+      "sharedOpeningBlocks": [
+        {
+          "id": "a4_res_ticker",
+          "sequence": "4.3",
+          "ui": "LIVE_TICKER",
+          "title": "EXÉCUTION DE LA DÉCISION EN DIRECT"
+        }
+      ],
+      "branchesByEnding": {
+        "FIN_1": [
+          {
+            "id": "a4_res_f1_d1",
+            "sequence": "4.3",
+            "timestamp": "10h08",
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "les chiffres s'affolent en rouge",
+            "text": "La capacité d'appoint ne suit pas la vague Instagram... La file de requêtes déborde, la base de données sature !"
+          },
+          {
+            "id": "a4_res_f1_d2",
+            "sequence": "4.3",
+            "timestamp": "10h12",
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "un bip long traverse la salle",
+            "text": "...C'est fini. Elle vient de lâcher."
+          },
+          {
+            "id": "a4_res_f1_err",
+            "sequence": "4.3",
+            "ui": "ECRAN_ROUGE",
+            "title": "503 Service Temporarily Unavailable",
+            "text": "Trafic traité : 0 req/s — Billetterie hors ligne."
+          },
+          {
+            "id": "a4_res_f1_d3",
+            "sequence": "4.3",
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "chuchote, téléphone figé sur une page blanche",
+            "text": "Plus personne ne peut accéder au site. On vient de passer n°1 des tendances France... pour un crash en direct."
+          }
+        ],
+        "FIN_2": [
+          {
+            "id": "a4_res_f2_c4a_1",
+            "sequence": "4.3",
+            "timestamp": "10h15",
+            "condition": { "choices": { "4": "A" } },
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "rouvre après la pause de 10 minutes",
+            "text": "Pause terminée, les bots restants sont purgés et les serveurs tiennent. On rouvre !"
+          },
+          {
+            "id": "a4_res_f2_c4a_2",
+            "sequence": "4.3",
+            "condition": { "choices": { "4": "A" } },
+            "ui": "DIALOGUE",
+            "speaker": "clara",
+            "stageDirection": "fixe le compteur de stock qui s'effondre aussitôt",
+            "text": "Attends... il ne restait presque plus de billets avant la pause ? Tout est déjà parti !"
+          },
+          {
+            "id": "a4_res_f2_c4b_1",
+            "sequence": "4.3",
+            "timestamp": "10h08",
+            "condition": { "choices": { "4": "B" } },
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "sursaute",
+            "text": "10h08 ! Compteur à zéro ! 80 000 billets vendus en huit minutes, c'est un record absolu !"
+          },
+          {
+            "id": "a4_res_f2_d1",
+            "sequence": "4.3",
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "trente secondes plus tard, son sourire disparaît en ouvrant un site de revente",
+            "text": "...Attendez. Regardez les plateformes de revente. Des milliers de nos billets sont déjà en ligne à 350 euros."
+          },
+          {
+            "id": "a4_res_f2_d2",
+            "sequence": "4.3",
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "éteint doucement son micro",
+            "text": "Les scalpers ont gagné la course."
+          }
+        ],
+        "FIN_3": [
+          {
+            "id": "a4_res_f3_d1",
+            "sequence": "4.3",
+            "timestamp": "10h25",
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "éclate de joie",
+            "text": "SOLD OUT ! 80 000 billets vendus en 25 minutes, pas un seul crash, les fans sont en feu sur Instagram ! On a réussi !"
+          },
+          {
+            "id": "a4_res_f3_d2",
+            "sequence": "4.3",
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "souffle en s'essuyant le front",
+            "text": "Les serveurs d'urgence ont encaissé toute la story sans broncher. Zéro erreur 503."
+          },
+          {
+            "id": "a4_res_f3_d3",
+            "sequence": "4.3",
+            "ui": "DIALOGUE",
+            "speaker": "clara",
+            "stageDirection": "ne sourit pas — elle fixe en silence un mail qui vient d'apparaître sur son écran",
+            "text": "...On se voit demain matin à 9h00 dans mon bureau. Tous les trois."
+          },
+          {
+            "id": "a4_res_f3_notif",
+            "sequence": "4.3",
+            "ui": "NOTIFICATION",
+            "source": "Fournisseur Cloud — Alerte Facturation Finale",
+            "text": "Consommation pic auto-scaling & capacité d'urgence arrêtée. Montant à régler disponible."
+          }
+        ],
+        "FIN_4": [
+          {
+            "id": "a4_res_f4_d1",
+            "sequence": "4.3",
+            "timestamp": "10h20",
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "courbes parfaitement plates",
+            "text": "Aucun serveur n'a bougé, zéro bot dans la caisse et le budget est intact."
+          },
+          {
+            "id": "a4_res_f4_d2",
+            "sequence": "4.3",
+            "timestamp": "12h15",
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "voix fatiguée, le téléphone collé à l'oreille",
+            "text": "C'est super, Mehdi... sauf qu'il est midi passé, qu'on n'a écoulé que la moitié des places et que les gens attendent depuis plus de deux heures."
+          },
+          {
+            "id": "a4_res_f4_cd",
+            "sequence": "4.3",
+            "ui": "COMPTE_A_REBOURS",
+            "from": "10h06",
+            "steps": ["10h06", "12h30", "14h30 — DERNIER BILLET VENDU"],
+            "label": "Fin de vente"
+          },
+          {
+            "id": "a4_res_f4_d3",
+            "sequence": "4.3",
+            "timestamp": "14h30",
+            "ui": "DIALOGUE",
+            "speaker": "clara",
+            "stageDirection": "soupire longuement",
+            "text": "Tout est vendu. On a survécu... mais quelle galère."
+          }
+        ],
+        "FIN_5": [
+          {
+            "id": "a4_res_f5_c4a_1",
+            "sequence": "4.3",
+            "timestamp": "10h07",
+            "condition": { "choices": { "4": "A" } },
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "stageDirection": "improvise en direct sur Insta/TikTok",
+            "text": "OK, t'as coupé 10 minutes — je transforme ça en compte à rebours spécial avec un teaser exclusif de la tête d'affiche pour faire patienter les fans !"
+          },
+          {
+            "id": "a4_res_f5_c4a_2",
+            "sequence": "4.3",
+            "timestamp": "10h15",
+            "condition": { "choices": { "4": "A" } },
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "text": "Facture Cloud verrouillée, bots purgés, serveurs frais. On rouvre les portes !"
+          },
+          {
+            "id": "a4_res_f5_c4a_3",
+            "sequence": "4.3",
+            "timestamp": "10h18",
+            "condition": { "choices": { "4": "A" } },
+            "ui": "DIALOGUE",
+            "speaker": "clara",
+            "stageDirection": "sourire immense",
+            "text": "10h18 : SOLD OUT ! Trois minutes à la reprise, zéro panne, et on est sous les 15 000 € !"
+          },
+          {
+            "id": "a4_res_f5_c4b_1",
+            "sequence": "4.3",
+            "timestamp": "10h09",
+            "condition": { "choices": { "4": "B" } },
+            "ui": "DIALOGUE",
+            "speaker": "mehdi",
+            "stageDirection": "yeux rivés sur les courbes",
+            "text": "La limite à 1 billet par panier vient de casser les reins de la seconde vague de bots — et nos serveurs encaissent la story Instagram à 82 % sans lâcher !"
+          },
+          {
+            "id": "a4_res_f5_c4b_2",
+            "sequence": "4.3",
+            "timestamp": "10h14",
+            "condition": { "choices": { "4": "B" } },
+            "ui": "DIALOGUE",
+            "speaker": "sonia",
+            "text": "Moins de huit minutes d'attente dans la file animée, les fans postent déjà leurs captures d'écran de billets confirmés !"
+          },
+          {
+            "id": "a4_res_f5_c4b_3",
+            "sequence": "4.3",
+            "timestamp": "10h18",
+            "condition": { "choices": { "4": "B" } },
+            "ui": "DIALOGUE",
+            "speaker": "clara",
+            "stageDirection": "lève les deux bras",
+            "text": "10h18 : COMPLET ! 80 000 places vendues proprement, et le budget est dans les clous !"
+          }
+        ]
+      },
+      "next": "epilogue"
+    },
+    "epilogue": {
+      "id": "epilogue",
+      "act": 5,
+      "type": "epilogue",
+      "title": "Épilogue — Lendemain Matin, 09h00",
+      "timestamp": "Lendemain — Dimanche, 09h00",
+      "countdownLabel": "J+1 — 09h00",
+      "next": null
+    }
+  },
+  "endings": {
+    "FIN_1": {
+      "id": "FIN_1",
+      "number": 1,
+      "rank": "crash",
+      "title": "Le Crash au Décollage",
+      "subtitle": "Erreur 503 : Horizon Out",
+      "badge": "💥 Erreur 503 : Horizon Out",
+      "emoji": "💥",
+      "rocketMetaphor": "Explosion sur le pas de tir",
+      "lesson": "Vouloir que tout soit fluide et pas cher ne sert à rien si les fondations cèdent au premier pic imprévu.",
+      "ctaLabel": "Relancer le lancement",
+      "blocks": [
+        {
+          "id": "f1_notif_press",
+          "timestamp": "Dimanche — 08h42",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Le Quotidien Culture — 08h42",
+          "text": "« Fiasco numérique pour Horizon Sound : des milliers de fans bloqués deux heures devant une page blanche. »"
+        },
+        {
+          "id": "f1_voice_clara",
+          "timestamp": "Dimanche — 08h55",
+          "ui": "MESSAGE_VOCAL",
+          "speaker": "clara",
+          "duration": "0:18",
+          "text": "Salut... J'ai passé la matinée au téléphone avec nos sponsors. On a dû annuler la vente d'hier et tout reprogrammer à vendredi prochain. Passe au bureau à 9h, il faut qu'on débrieffe à froid."
+        },
+        {
+          "id": "f1_d1",
+          "timestamp": "09h05 — Café tendu dans les bureaux",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "cerné, deuxième espresso à la main",
+          "text": "J'ai fini de remettre la base de données d'équerre à quatre heures du matin. Elle avait tellement de requêtes en attente qu'elle s'est couchée net à 10h12."
+        },
+        {
+          "id": "f1_d2_c2a",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "secoue la tête, presque impressionné",
+          "text": "Le plus dingue, c'est qu'on n'a même pas eu un problème de bots : notre Bouclier les a tous stoppés. On a ouvert les vannes sur des serveurs fixes, et ce sont les vrais fans qui ont fait tomber le site."
+        },
+        {
+          "id": "f1_d2_c2b",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "text": "Serveurs fixes sans filet, bots dans les tuyaux, et la story Instagram par-dessus... La base ne pouvait pas survivre sans coupure."
+        },
+        {
+          "id": "f1_d3",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "lève les yeux de son téléphone, fatiguée mais combative",
+          "text": "J'ai posté un thread d'excuses transparent ce matin avec deux-trois mèmes d'autodérision. Les fans râlent encore, mais ils seront là vendredi prochain."
+        },
+        {
+          "id": "f1_d4",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "tendue, mais lucide",
+          "text": "On a perdu deux jours de comm' et une grosse partie de l'effet de surprise. Vendredi, je veux un lancement qui tienne debout — quitte à faire patienter les gens un peu plus longtemps."
+        }
+      ],
+      "statsRules": [
+        {
+          "condition": { "choices": { "2": "B" } },
+          "tauxVraisFans": 12,
+          "tauxVraisFansLabel": "12 %",
+          "tauxVraisFansNote": "vente interrompue",
+          "factureCloudEur": 14800,
+          "factureCloudLabel": "14 800 €",
+          "factureCloudNote": "budget 15 000 € + coûts de relance",
+          "tempsAttente": "2h05 (Site HS)",
+          "tempsAttenteMinutes": 125
+        },
+        {
+          "condition": { "default": true },
+          "tauxVraisFans": 19,
+          "tauxVraisFansLabel": "19 %",
+          "tauxVraisFansNote": "vente interrompue",
+          "factureCloudEur": 14500,
+          "factureCloudLabel": "14 500 €",
+          "factureCloudNote": "budget 15 000 € + coûts de relance",
+          "tempsAttente": "1h50 (Site HS)",
+          "tempsAttenteMinutes": 110
+        }
+      ]
+    },
+    "FIN_2": {
+      "id": "FIN_2",
+      "number": 2,
+      "rank": "scalpers",
+      "title": "Le Décollage Détourné",
+      "subtitle": "Le Paradis des Scalpers",
+      "badge": "🤖 Le Paradis des Scalpers",
+      "emoji": "🤖",
+      "rocketMetaphor": "La fusée décolle, mais la cargaison a été volée",
+      "lesson": "Un système ultra-rapide sans garde-fous ne protège pas les utilisateurs : il profite d'abord à ceux qui trichent.",
+      "ctaLabel": "Relancer le lancement",
+      "blocks": [
+        {
+          "id": "f2_notif_tt",
+          "timestamp": "Dimanche — 08h45",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "TikTok & X — Tendance France #1 : #BoycottHorizonSound",
+          "text": "Capture virale (820 000 vues) : « 10h04 : Sold Out. 10h06 : 12 000 places en revente à 350 € au lieu de 85 €. Merci les robots 👏🤬 »"
+        },
+        {
+          "id": "f2_notif_sonia",
+          "timestamp": "Dimanche — 08h58",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Sonia — 08h58",
+          "text": "Mes DM explosent depuis hier soir. Viens en visio maintenant, j'ai besoin qu'on voie quoi répondre aux fans."
+        },
+        {
+          "id": "f2_d1",
+          "timestamp": "09h05 — Salle de crise réseaux sociaux",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "les yeux rougis, fait défiler son écran",
+          "text": "Regarde ces vidéos de lycéens qui avaient économisé depuis Noël. Ils n'ont même pas eu le temps de voir le bouton \"Payer\" que tout était déjà à 350 € chez les revendeurs."
+        },
+        {
+          "id": "f2_d2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "voix plus basse",
+          "text": "J'ai poussé pour que ce soit ultra-fluide en 15 secondes... J'avais pas réalisé que ça déroulait surtout le tapis rouge aux tricheurs."
+        },
+        {
+          "id": "f2_d3",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "amer mais factuel",
+          "text": "Techniquement, le site a tourné comme une fusée — pas une erreur 503. Sauf que sans vrai verrou en amont, les scripts ont raflé près de la moitié du festival avant les humains."
+        },
+        {
+          "id": "f2_d4",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "sérieuse, dossier juridique ouvert devant elle",
+          "text": "Je suis avec notre avocate depuis 8h00 pour essayer d'annuler les lots achetés par des robots. C'est un casse-tête qui va nous coûter du temps et de l'argent."
+        },
+        {
+          "id": "f2_d5_c1a",
+          "condition": { "choices": { "1": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "ajoute, glaciale",
+          "text": "Et le comble ? Le fournisseur Cloud vient de nous facturer plus de 24 000 euros... pour avoir hébergé les robots des fraudeurs."
+        }
+      ],
+      "statsRules": [
+        {
+          "condition": { "choices": { "1": "A", "4": "B" } },
+          "tauxVraisFans": 52,
+          "tauxVraisFansLabel": "52 %",
+          "tauxVraisFansNote": "48 % bots !",
+          "factureCloudEur": 34000,
+          "factureCloudLabel": "34 000 €",
+          "factureCloudNote": "budget 15 000 € dépassé",
+          "tempsAttente": "1 min (4 min total)",
+          "tempsAttenteMinutes": 1
+        },
+        {
+          "condition": { "choices": { "1": "A", "4": "A" } },
+          "tauxVraisFans": 61,
+          "tauxVraisFansLabel": "61 %",
+          "tauxVraisFansNote": "39 % bots !",
+          "factureCloudEur": 24500,
+          "factureCloudLabel": "24 500 €",
+          "factureCloudNote": "budget 15 000 € dépassé",
+          "tempsAttente": "12 min",
+          "tempsAttenteMinutes": 12
+        },
+        {
+          "condition": { "default": true },
+          "tauxVraisFans": 63,
+          "tauxVraisFansLabel": "63 %",
+          "tauxVraisFansNote": "37 % bots !",
+          "factureCloudEur": 14600,
+          "factureCloudLabel": "14 600 €",
+          "factureCloudNote": "budget 15 000 €",
+          "tempsAttente": "18 min",
+          "tempsAttenteMinutes": 18
+        }
+      ]
+    },
+    "FIN_3": {
+      "id": "FIN_3",
+      "number": 3,
+      "rank": "budget",
+      "title": "Le Décollage à Perte",
+      "subtitle": "Complet, mais à quel prix ?",
+      "badge": "💸 Complet, mais à quel prix ?",
+      "emoji": "💸",
+      "rocketMetaphor": "Mise en orbite réussie, mais tout le carburant de la mission suivante est brûlé",
+      "lesson": "En ingénierie, une solution techniquement parfaite qui ruine le projet du client reste un mauvais arbitrage.",
+      "ctaLabel": "Relancer le lancement",
+      "blocks": [
+        {
+          "id": "f3_notif_sonia",
+          "timestamp": "Dimanche — 08h48",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Sonia — 08h48",
+          "text": "80 000 places vendues sans un bug, les fans sont aux anges !! 🎉 Je ramène les croissants !"
+        },
+        {
+          "id": "f3_notif_bill_a",
+          "timestamp": "Dimanche — 08h50",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Facturation Cloud — 08h50",
+          "text": "Facture arrêtée : 68 000 € TTC (Enveloppe prévue : 15 000 €)"
+        },
+        {
+          "id": "f3_notif_bill_b",
+          "timestamp": "Dimanche — 08h50",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Facturation Cloud — 08h50",
+          "text": "Facture arrêtée : 54 000 € TTC (Enveloppe prévue : 15 000 €)"
+        },
+        {
+          "id": "f3_d1",
+          "timestamp": "09h05 — Bureau de Clara, la facture imprimée posée au centre de la table",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "arrive avec un sac de croissants, sourire radieux",
+          "text": "Franchement, meilleur lancement de l'histoire du festival ! Zéro bug, zéro file, tout le monde nous applaudit sur Insta !"
+        },
+        {
+          "id": "f3_d2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "pousse calmement la feuille imprimée vers elle",
+          "text": "Lis le chiffre en bas à droite, Sonia."
+        },
+        {
+          "id": "f3_d3",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "le sourire se fige instantanément",
+          "text": "...Attends. Il y a un zéro en trop, là, non ?"
+        },
+        {
+          "id": "f3_d4",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "calme, presque glaciale",
+          "text": "Non. Pour encaisser les pics sans jamais brider ni couper le Cloud, on a cramé plus de trois fois le budget prévu."
+        },
+        {
+          "id": "f3_d5",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "text": "Le festival est complet, bravo. Sauf que pour boucher ce trou dans la trésorerie, je viens d'annuler la scène B des jeunes artistes locaux cet été."
+        },
+        {
+          "id": "f3_d6",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "regarde ses chaussures, voix basse",
+          "text": "Techniquement, ça a tourné comme une horloge suisse. Mais on a loué un porte-avions pour traverser une rivière."
+        }
+      ],
+      "statsRules": [
+        {
+          "condition": { "choices": { "2": "A" } },
+          "tauxVraisFans": 93,
+          "tauxVraisFansLabel": "93 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 68000,
+          "factureCloudLabel": "68 000 €",
+          "factureCloudNote": "×4,5 — budget 15 000 € explosé",
+          "tempsAttente": "3 min",
+          "tempsAttenteMinutes": 3
+        },
+        {
+          "condition": { "default": true },
+          "tauxVraisFans": 86,
+          "tauxVraisFansLabel": "86 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 54000,
+          "factureCloudLabel": "54 000 €",
+          "factureCloudNote": "×3,6 — budget 15 000 € explosé",
+          "tempsAttente": "5 min",
+          "tempsAttenteMinutes": 5
+        }
+      ]
+    },
+    "FIN_4": {
+      "id": "FIN_4",
+      "number": 4,
+      "rank": "friction",
+      "title": "Le Décollage dans la Douleur",
+      "subtitle": "La Traversée du Désert",
+      "badge": "🌵 La Traversée du Désert",
+      "emoji": "🌵",
+      "rocketMetaphor": "Lancement laborieux, mais mission accomplie",
+      "lesson": "À force de vouloir éliminer 100 % des risques techniques, on finit par oublier l'humain impatient derrière l'écran.",
+      "ctaLabel": "Relancer le lancement",
+      "blocks": [
+        {
+          "id": "f4_notif_tt",
+          "timestamp": "Dimanche — 08h40",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "TikTok Viral — @leo_termS (450 000 vues)",
+          "text": "« POV : t'as enfin eu ta place pour Horizon Sound après 3 heures de file d'attente et 4 codes SMS, j'ai pris dix ans d'un coup 💀🎫 »"
+        },
+        {
+          "id": "f4_voice_sonia",
+          "timestamp": "Dimanche — 08h56",
+          "ui": "MESSAGE_VOCAL",
+          "speaker": "sonia",
+          "duration": "0:15",
+          "text": "Bon, on a tout vendu hier à 14h30, c'est déjà ça... Mais j'ai encore des crampes aux pouces à force de répondre aux gens en panique. On se fait un café à 9h ?"
+        },
+        {
+          "id": "f4_d1",
+          "timestamp": "09h05 — Café mitigé dans la war room",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "fier de son écran de logs immaculé",
+          "text": "Zéro panne, zéro bot passé, quasi 100 % de vrais acheteurs. Côté technique, on ne peut pas faire plus propre."
+        },
+        {
+          "id": "f4_d2",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "hoche la tête, soulagée",
+          "text": "Et la facture est dans les clous. Financièrement, la saison est sauvée — c'est déjà énorme."
+        },
+        {
+          "id": "f4_d3",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "pose son téléphone sur la table avec un sourire épuisé",
+          "text": "Oui, c'est vendu. Mais allez dire ça aux centaines de lycéens qui ont dû abandonner quand la sonnerie de fin de récré a retenti après deux heures devant une barre jaune."
+        },
+        {
+          "id": "f4_d4_baaa",
+          "condition": { "choices": { "1": "B", "2": "A", "3": "A", "4": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "rigole jaune en te pointant du doigt",
+          "text": "Sérieux, t'as mis une ceinture, des bretelles, un parachute et un mur en béton armé !"
+        },
+        {
+          "id": "f4_d5",
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "admet à demi-mot",
+          "text": "OK... on a peut-être un peu trop serré la vis. La prochaine fois, on laissera un peu d'air aux humains."
+        }
+      ],
+      "statsRules": [
+        {
+          "condition": { "gauges": { "experience_budget": { "lte": -6 } } },
+          "tauxVraisFans": 99,
+          "tauxVraisFansLabel": "99 %",
+          "tauxVraisFansNote": "zéro bot",
+          "factureCloudEur": 13200,
+          "factureCloudLabel": "13 200 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "3h15",
+          "tempsAttenteMinutes": 195
+        },
+        {
+          "condition": { "choices": { "1": "A" } },
+          "tauxVraisFans": 98,
+          "tauxVraisFansLabel": "98 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 14800,
+          "factureCloudLabel": "14 800 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "2h10",
+          "tempsAttenteMinutes": 130
+        },
+        {
+          "condition": { "choices": { "1": "B", "2": "A", "3": "A", "4": "B" } },
+          "tauxVraisFans": 97,
+          "tauxVraisFansLabel": "97 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 13800,
+          "factureCloudLabel": "13 800 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "2h45",
+          "tempsAttenteMinutes": 165
+        },
+        {
+          "condition": { "choices": { "1": "B", "2": "A", "3": "B", "4": "A" } },
+          "tauxVraisFans": 96,
+          "tauxVraisFansLabel": "96 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 14200,
+          "factureCloudLabel": "14 200 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "2h25",
+          "tempsAttenteMinutes": 145
+        },
+        {
+          "condition": { "default": true },
+          "tauxVraisFans": 95,
+          "tauxVraisFansLabel": "95 %",
+          "tauxVraisFansNote": "vrais acheteurs",
+          "factureCloudEur": 14400,
+          "factureCloudLabel": "14 400 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "2h20",
+          "tempsAttenteMinutes": 140
+        }
+      ]
+    },
+    "FIN_5": {
+      "id": "FIN_5",
+      "number": 5,
+      "rank": "optimal",
+      "title": "L'Orbite Parfaite",
+      "subtitle": "Sold Out en 18 Minutes",
+      "badge": "🚀 Orbite Parfaite : Sold Out en 18 Minutes",
+      "emoji": "🚀",
+      "rocketMetaphor": "Décollage nominal, mise en orbite au millimètre",
+      "lesson": "Être ingénieur, ce n'est pas appliquer une recette toute faite : c'est piloter un équilibre vivant entre technique, budget et humain.",
+      "ctaLabel": "Explorer les autres fins",
+      "blocks": [
+        {
+          "id": "f5_notif_press",
+          "timestamp": "Dimanche — 08h30",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "Le Quotidien Culture — 08h30",
+          "text": "« Horizon Sound affiche complet en 18 minutes chrono — une billetterie saluée comme un modèle anti-scalpers. »"
+        },
+        {
+          "id": "f5_notif_tt",
+          "timestamp": "Dimanche — 08h45",
+          "ui": "NOTIFICATION_MATIN",
+          "source": "TikTok (partagé par Sonia)",
+          "text": "Vidéo d'un groupe d'amis qui hurle de joie en brandissant quatre billets confirmés sur leurs téléphones."
+        },
+        {
+          "id": "f5_d1",
+          "timestamp": "09h05 — Café détendu & croissants",
+          "ui": "DIALOGUE",
+          "speaker": "clara",
+          "stageDirection": "rayonnante, pose deux dossiers sur la table",
+          "text": "80 000 places vendues en 18 minutes, une presse en or, et une facture sous les 15 000 €. Si tu es partant(e), je te fais signer dès lundi pour l'édition de l'année prochaine."
+        },
+        {
+          "id": "f5_d2",
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "stageDirection": "te montre son téléphone en riant",
+          "text": "Regarde les commentaires sous la vidéo de la tête d'affiche : les fans hallucinent d'avoir eu leurs places aussi facilement sans se faire doubler par des robots."
+        },
+        {
+          "id": "f5_d3_c4a",
+          "condition": { "choices": { "4": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Franchement, quand tu as coupé 10 minutes à 10h05, j'ai cru que j'allais faire un malaise ! Mais notre compte à rebours spécial a retourné TikTok et tout s'est vendu en trois minutes à la reprise."
+        },
+        {
+          "id": "f5_d3_c4b",
+          "condition": { "choices": { "4": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "sonia",
+          "text": "Moins de huit minutes d'attente dans une file animée, zéro coupure malgré la story Instagram... C'était du velours."
+        },
+        {
+          "id": "f5_d4_c2b",
+          "condition": { "choices": { "2": "B" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "lève son gobelet de café vers toi avec un vrai sourire",
+          "text": "Avoue : quand tu as refusé mon bouclier SMS à J-10, j'ai cru qu'on allait droit dans le mur. Mais ton recadrage en direct à 09h45 et 10h05 a tout changé. Bien joué."
+        },
+        {
+          "id": "f5_d4_c2a",
+          "condition": { "choices": { "2": "A" } },
+          "ui": "DIALOGUE",
+          "speaker": "mehdi",
+          "stageDirection": "lève son gobelet de café vers toi avec un vrai sourire",
+          "text": "T'as su blinder la porte tôt puis lâcher du lest exactement au bon moment. Propre. Vraiment propre."
+        }
+      ],
+      "statsRules": [
+        {
+          "condition": { "choices": { "1": "A", "4": "B" } },
+          "tauxVraisFans": 96,
+          "tauxVraisFansLabel": "96 %",
+          "tauxVraisFansNote": "vrais fans",
+          "factureCloudEur": 14700,
+          "factureCloudLabel": "14 700 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "6 min",
+          "tempsAttenteMinutes": 6
+        },
+        {
+          "condition": { "choices": { "1": "B", "4": "B" } },
+          "tauxVraisFans": 94,
+          "tauxVraisFansLabel": "94 %",
+          "tauxVraisFansNote": "vrais fans",
+          "factureCloudEur": 14200,
+          "factureCloudLabel": "14 200 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "8 min",
+          "tempsAttenteMinutes": 8
+        },
+        {
+          "condition": { "choices": { "2": "A", "4": "A" } },
+          "tauxVraisFans": 95,
+          "tauxVraisFansLabel": "95 %",
+          "tauxVraisFansNote": "vrais fans",
+          "factureCloudEur": 14900,
+          "factureCloudLabel": "14 900 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "10 min (pause incluse)",
+          "tempsAttenteMinutes": 10
+        },
+        {
+          "condition": { "default": true },
+          "tauxVraisFans": 93,
+          "tauxVraisFansLabel": "93 %",
+          "tauxVraisFansNote": "vrais fans",
+          "factureCloudEur": 14500,
+          "factureCloudLabel": "14 500 €",
+          "factureCloudNote": "budget 15 000 € respecté",
+          "tempsAttente": "10 min (pause incluse)",
+          "tempsAttenteMinutes": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+@use 'variables' as *;
+@use 'animations';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: $phone-height;
+  overflow: hidden;
+  background-color: $bg-backdrop;
+  color: $text-primary;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+}
+
+#app {
+  width: 100%;
+  height: $phone-height;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: radial-gradient(circle at top, #141c33 0%, $bg-backdrop 70%);
+}
+
+// Centered Mobile-First Smartphone Shell (max-w-[430px], h-[100dvh])
+.mobile-viewport {
+  position: relative;
+  width: 100%;
+  max-width: $phone-max-width;
+  height: $phone-height;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: $bg-surface;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  @media (min-width: 431px) {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.mobile-scroll-area {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}

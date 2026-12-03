@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Sonia Diallo — Expression ravie">
+  <defs>
+    <linearGradient id="so-r-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="48%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <radialGradient id="so-r-halo" cx="48%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#f472b6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="so-r-skin" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#a86644"/>
+      <stop offset="60%" stop-color="#854a2e"/>
+      <stop offset="100%" stop-color="#5f311d"/>
+    </linearGradient>
+    <linearGradient id="so-r-jacket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="60%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="so-r-phone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <clipPath id="so-r-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#so-r-frame)">
+    <!-- Euphoric Festival Hype Background -->
+    <rect width="240" height="240" fill="url(#so-r-bg)"/>
+    <circle cx="114" cy="96" r="106" fill="url(#so-r-halo)"/>
+    <!-- Floating Hearts & Viral Sparkles -->
+    <path d="M36 42 C36 36 44 36 44 42 C44 36 52 36 52 42 C52 49 44 54 44 54 C44 54 36 49 36 42 Z" fill="#fda4af" fill-opacity="0.85"/>
+    <path d="M196 36 C196 32 201 32 201 36 C201 32 206 32 206 36 C206 41 201 44 201 44 C201 44 196 41 196 36 Z" fill="#fef08a" fill-opacity="0.85"/>
+    <path d="M28 88 L30 82 L32 88 L38 90 L32 92 L30 98 L28 92 L22 90 Z" fill="#fef08a" fill-opacity="0.85"/>
+    <circle cx="198" cy="86" r="4.5" fill="#fef08a" fill-opacity="0.75"/>
+
+    <!-- Voluminous Curly Hair -->
+    <g fill="#19101a">
+      <circle cx="114" cy="74" r="46"/>
+      <circle cx="75" cy="84" r="24"/>
+      <circle cx="153" cy="82" r="24"/>
+      <circle cx="67" cy="110" r="20"/>
+      <circle cx="161" cy="108" r="20"/>
+      <circle cx="94" cy="50" r="22"/>
+      <circle cx="136" cy="50" r="22"/>
+    </g>
+    <path d="M78 50 Q114 26 150 50" fill="none" stroke="#fde047" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Shoulders & Jacket -->
+    <path d="M28 244 C34 196 56 175 86 170 L114 180 L144 170 C172 175 192 196 198 244 Z" fill="url(#so-r-jacket)"/>
+    <path d="M88 171 L114 232 L140 171 L130 167 L98 167 Z" fill="#fb7185"/>
+    <path d="M82 171 L96 168 L106 216 L86 204 Z" fill="#8b5cf6"/>
+    <path d="M146 171 L132 168 L122 216 L142 204 Z" fill="#6d28d9"/>
+
+    <!-- Neck -->
+    <path d="M101 146 L101 174 C101 180 127 180 127 174 L127 146 Z" fill="url(#so-r-skin)"/>
+    <path d="M101 148 Q114 162 127 148 L127 159 Q114 167 101 159 Z" fill="#3f1e10" fill-opacity="0.45"/>
+
+    <!-- Ears & Gold Hoops -->
+    <ellipse cx="77" cy="114" rx="5.5" ry="9" fill="#925235"/>
+    <ellipse cx="151" cy="114" rx="5.5" ry="9" fill="#80452b"/>
+    <circle cx="75" cy="127" r="9" fill="none" stroke="#fde047" stroke-width="2.4"/>
+    <circle cx="153" cy="127" r="9" fill="none" stroke="#fde047" stroke-width="2.4"/>
+
+    <!-- Face -->
+    <path d="M79 95 C79 68 94 54 114 54 C134 54 149 68 149 95 C149 124 135 152 114 154 C93 152 79 124 79 95 Z" fill="url(#so-r-skin)"/>
+    <ellipse cx="90" cy="119" rx="10" ry="6" fill="#fb7185" fill-opacity="0.34"/>
+    <ellipse cx="138" cy="119" rx="10" ry="6" fill="#fb7185" fill-opacity="0.34"/>
+
+    <!-- Hairline -->
+    <path d="M80 92 C84 72 97 62 114 61 C131 62 144 72 148 92 C142 76 130 68 114 68 C98 68 86 76 80 92 Z" fill="#19101a"/>
+
+    <!-- High Joyful Brows -->
+    <path d="M88 92 Q97 85 106 91" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M122 91 Q131 85 140 92" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Happy Crescent Laughing Eyes -->
+    <path d="M89 107 Q97 98 106 107" fill="none" stroke="#12090d" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M122 107 Q131 98 140 107" fill="none" stroke="#12090d" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M114 107 L111.5 119 Q114 122 117 119" fill="none" stroke="#5c2f1c" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Big Joyful Open Laughing Smile -->
+    <path d="M97 127 Q114 148 131 127 Q114 131 97 127 Z" fill="#4c0519"/>
+    <path d="M100 128.5 Q114 132 128 128.5 Q125 135 114 135 Q103 135 100 128.5 Z" fill="#ffffff"/>
+    <path d="M107 141 Q114 138 121 141 Q114 144 107 141 Z" fill="#fb7185"/>
+
+    <!-- Smartphone Raised Enthusiastically Showing Viral Hype -->
+    <g transform="translate(164, 130) rotate(12)">
+      <ellipse cx="18" cy="34" rx="30" ry="40" fill="#fde047" fill-opacity="0.25"/>
+      <rect x="2" y="2" width="38" height="68" rx="8" fill="#0f172a" stroke="#fef08a" stroke-width="1.8"/>
+      <rect x="6" y="7" width="30" height="58" rx="5" fill="url(#so-r-phone)"/>
+      <!-- Viral Heart Icon on Screen -->
+      <path d="M15 26 C15 21 21 21 21 26 C21 21 27 21 27 26 C27 32 21 36 21 36 C21 36 15 32 15 26 Z" fill="#ffffff"/>
+      <rect x="11" y="42" width="20" height="4" rx="2" fill="#ffffff" fill-opacity="0.8"/>
+      <path d="M-2 36 C-5 36 -5 46 4 46 L10 46 L10 36 Z" fill="#925235"/>
+      <path d="M-3 48 C-6 48 -6 57 4 57 L10 57 L10 48 Z" fill="#80452b"/>
+      <path d="M36 42 C44 42 46 56 36 62 L32 62 L32 42 Z" fill="#925235"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Mehdi Benali — Expression alerte">
+  <defs>
+    <linearGradient id="mh-a-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18070d"/>
+      <stop offset="52%" stop-color="#3f0d19"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <radialGradient id="mh-a-halo" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="#dc2626" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mh-a-skin" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#d89f7c"/>
+      <stop offset="65%" stop-color="#bc7f5a"/>
+      <stop offset="100%" stop-color="#965d3d"/>
+    </linearGradient>
+    <linearGradient id="mh-a-hoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="mh-a-lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.16"/>
+    </linearGradient>
+    <clipPath id="mh-a-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mh-a-frame)">
+    <!-- Red Alert War Room Background -->
+    <rect width="240" height="240" fill="url(#mh-a-bg)"/>
+    <circle cx="120" cy="102" r="100" fill="url(#mh-a-halo)"/>
+    <!-- Warning Triangles & Spiking Server Line -->
+    <polyline points="0,165 40,160 66,148 92,155 156,74 190,42 240,22" fill="none" stroke="#ef4444" stroke-opacity="0.5" stroke-width="2.5"/>
+    <g transform="translate(188,26)" fill="none" stroke="#fca5a5" stroke-width="2">
+      <polygon points="14,2 26,24 2,24" fill="#ef4444" fill-opacity="0.25"/>
+      <line x1="14" y1="9" x2="14" y2="16"/>
+      <circle cx="14" cy="20" r="1.2" fill="#fca5a5"/>
+    </g>
+
+    <!-- Hoodie -->
+    <path d="M30 244 C35 195 60 175 92 170 L120 180 L148 170 C180 175 205 195 210 244 Z" fill="url(#mh-a-hoodie)"/>
+    <path d="M84 171 C92 191 106 199 120 199 C134 199 148 191 156 171 C144 165 96 165 84 171 Z" fill="#0f172a"/>
+    <path d="M107 194 L105 228 M133 194 L135 228" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <path d="M105 147 L105 177 C105 183 135 183 135 177 L135 147 Z" fill="url(#mh-a-skin)"/>
+    <path d="M105 149 Q120 165 135 149 L135 162 Q120 171 105 162 Z" fill="#703d25" fill-opacity="0.55"/>
+
+    <!-- Headphones Around Neck (Red Alert LED Accent) -->
+    <path d="M83 169 C85 191 102 200 120 200 C138 200 155 191 157 169" fill="none" stroke="#020617" stroke-width="7" stroke-linecap="round"/>
+    <rect x="74" y="160" width="16" height="26" rx="7" fill="#1e293b" stroke="#f87171" stroke-width="1.6"/>
+    <rect x="78" y="165" width="7" height="16" rx="3" fill="#ef4444" fill-opacity="0.8"/>
+    <rect x="150" y="160" width="16" height="26" rx="7" fill="#1e293b" stroke="#f87171" stroke-width="1.6"/>
+    <rect x="155" y="165" width="7" height="16" rx="3" fill="#ef4444" fill-opacity="0.8"/>
+
+    <!-- Ears -->
+    <ellipse cx="80" cy="112" rx="6.5" ry="10.5" fill="#ba805a"/>
+    <ellipse cx="160" cy="112" rx="6.5" ry="10.5" fill="#ab714d"/>
+
+    <!-- Face -->
+    <path d="M83 92 C83 64 98 51 120 51 C142 51 157 64 157 92 C157 125 144 154 120 157 C96 154 83 125 83 92 Z" fill="url(#mh-a-skin)"/>
+    <!-- Red Emergency Rim Light -->
+    <path d="M154 94 C153 122 141 147 124 154" fill="none" stroke="#f87171" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+    <!-- Sweat Drop (urgency) -->
+    <path d="M151 82 C154 87 154 92 151 92 C148 92 148 87 151 82 Z" fill="#7dd3fc" fill-opacity="0.85"/>
+
+    <!-- Beard & Mustache -->
+    <path d="M85 117 C88 142 103 157 120 158 C137 157 152 142 155 117 C150 130 138 139 128 139 L126 132 Q120 129 114 132 L112 139 C102 139 90 130 85 117 Z" fill="#1c1412" fill-opacity="0.74"/>
+    <path d="M107 131 Q120 126 133 131 Q129 135 120 134 Q111 135 107 131 Z" fill="#1c1412" fill-opacity="0.8"/>
+
+    <!-- Hair -->
+    <path d="M80 96 C78 68 89 44 120 43 C151 44 162 68 160 96 C156 79 149 69 137 66 C125 63 111 65 98 69 C88 73 83 82 80 96 Z" fill="#151216"/>
+
+    <!-- Urgent Raised-Angled Brows -->
+    <path d="M90 94 Q102 88 113 96" fill="none" stroke="#151216" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M150 94 Q138 88 127 96" fill="none" stroke="#151216" stroke-width="3.3" stroke-linecap="round"/>
+
+    <!-- Wide Alert Eyes -->
+    <g>
+      <ellipse cx="102" cy="107" rx="7.6" ry="6.2" fill="#ffffff"/>
+      <circle cx="102" cy="107" r="3.4" fill="#231612"/>
+      <circle cx="102" cy="107" r="1.6" fill="#090605"/>
+      <circle cx="103.6" cy="105.5" r="1.3" fill="#ffffff"/>
+
+      <ellipse cx="138" cy="107" rx="7.6" ry="6.2" fill="#ffffff"/>
+      <circle cx="138" cy="107" r="3.4" fill="#231612"/>
+      <circle cx="138" cy="107" r="1.6" fill="#090605"/>
+      <circle cx="139.6" cy="105.5" r="1.3" fill="#ffffff"/>
+    </g>
+
+    <!-- Glasses with Red Alert Reflection -->
+    <g>
+      <rect x="87" y="98" width="29" height="19" rx="5" fill="url(#mh-a-lens)" stroke="#0f172a" stroke-width="2.8"/>
+      <rect x="124" y="98" width="29" height="19" rx="5" fill="url(#mh-a-lens)" stroke="#0f172a" stroke-width="2.8"/>
+      <path d="M116 106 Q120 104 124 106" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="81" y1="105" x2="87" y2="105" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="153" y1="105" x2="159" y2="105" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="92" y1="112" x2="99" y2="102" stroke="#fecaca" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+      <line x1="129" y1="112" x2="136" y2="102" stroke="#fecaca" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M120 108 L118 122 Q120 124.5 123 122" fill="none" stroke="#855134" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Open Shouting / Urgent Mouth -->
+    <path d="M109 140 Q120 133 131 140 Q129 146 120 146 Q111 146 109 140 Z" fill="#450a0a" stroke="#613325" stroke-width="1.6"/>
+    <path d="M112 139.5 Q120 136 128 139.5 Z" fill="#ffffff" fill-opacity="0.9"/>
+  </g>
+</svg>

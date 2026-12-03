@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Mehdi Benali — Expression neutre">
+  <defs>
+    <linearGradient id="mh-n-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071120"/>
+      <stop offset="55%" stop-color="#0f233d"/>
+      <stop offset="100%" stop-color="#133d57"/>
+    </linearGradient>
+    <radialGradient id="mh-n-halo" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#0284c7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mh-n-skin" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#d8a27c"/>
+      <stop offset="65%" stop-color="#be845d"/>
+      <stop offset="100%" stop-color="#9e6644"/>
+    </linearGradient>
+    <linearGradient id="mh-n-hoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="mh-n-lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+    </linearGradient>
+    <clipPath id="mh-n-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mh-n-frame)">
+    <!-- Tech / Console Background -->
+    <rect width="240" height="240" fill="url(#mh-n-bg)"/>
+    <circle cx="120" cy="100" r="98" fill="url(#mh-n-halo)"/>
+    <!-- Subtle Code & Telemetry Lines -->
+    <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round">
+      <line x1="18" y1="34" x2="62" y2="34"/>
+      <line x1="18" y1="44" x2="48" y2="44"/>
+      <line x1="18" y1="54" x2="72" y2="54"/>
+      <line x1="176" y1="38" x2="220" y2="38"/>
+      <line x1="188" y1="48" x2="220" y2="48"/>
+    </g>
+    <path d="M0 165 L48 165 L64 152 L240 152" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1.5"/>
+
+    <!-- Hoodie Shoulders & Torso -->
+    <path d="M30 244 C35 196 60 176 92 171 L120 180 L148 171 C180 176 205 196 210 244 Z" fill="url(#mh-n-hoodie)"/>
+    <!-- Hood Collar Fold -->
+    <path d="M84 172 C92 192 106 200 120 200 C134 200 148 192 156 172 C144 166 96 166 84 172 Z" fill="#0f172a"/>
+    <path d="M90 173 C98 188 109 194 120 194 C131 194 142 188 150 173" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <!-- Hoodie Drawstrings -->
+    <path d="M107 195 L105 228 M133 195 L135 228" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <path d="M105 147 L105 177 C105 184 135 184 135 177 L135 147 Z" fill="url(#mh-n-skin)"/>
+    <path d="M105 149 Q120 164 135 149 L135 161 Q120 171 105 161 Z" fill="#7c4b30" fill-opacity="0.5"/>
+
+    <!-- Studio Headphones Around Neck -->
+    <path d="M83 169 C85 191 102 200 120 200 C138 200 155 191 157 169" fill="none" stroke="#020617" stroke-width="7" stroke-linecap="round"/>
+    <rect x="74" y="160" width="16" height="26" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="78" y="165" width="7" height="16" rx="3" fill="#0ea5e9" fill-opacity="0.65"/>
+    <rect x="150" y="160" width="16" height="26" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="155" y="165" width="7" height="16" rx="3" fill="#0ea5e9" fill-opacity="0.65"/>
+
+    <!-- Ears -->
+    <ellipse cx="80" cy="112" rx="6.5" ry="10.5" fill="#ba805a"/>
+    <ellipse cx="160" cy="112" rx="6.5" ry="10.5" fill="#ab714d"/>
+
+    <!-- Sculpted Face -->
+    <path d="M83 92 C83 64 98 51 120 51 C142 51 157 64 157 92 C157 125 144 154 120 157 C96 154 83 125 83 92 Z" fill="url(#mh-n-skin)"/>
+    <!-- Cyan Monitor Rim Light -->
+    <path d="M85 96 C86 123 98 147 115 154" fill="none" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Short Trimmed Beard & Stubble -->
+    <path d="M85 117 C88 142 103 157 120 158 C137 157 152 142 155 117 C150 130 138 139 128 139 L126 132 Q120 129 114 132 L112 139 C102 139 90 130 85 117 Z" fill="#1c1412" fill-opacity="0.72"/>
+    <!-- Mustache -->
+    <path d="M107 131 Q120 126 133 131 Q129 135 120 134 Q111 135 107 131 Z" fill="#1c1412" fill-opacity="0.78"/>
+
+    <!-- Short Textured Dark Hair -->
+    <path d="M80 96 C78 68 89 44 120 43 C151 44 162 68 160 96 C156 79 149 69 137 66 C125 63 111 65 98 69 C88 73 83 82 80 96 Z" fill="#151216"/>
+    <path d="M92 54 C105 46 125 45 142 51 C132 54 112 56 98 61 Z" fill="#292532" fill-opacity="0.6"/>
+
+    <!-- Eyebrows (calm, slightly dry wit) -->
+    <path d="M92 94 Q102 91 112 94" fill="none" stroke="#151216" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M128 94 Q138 91 148 94" fill="none" stroke="#151216" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <g>
+      <ellipse cx="102" cy="107" rx="7" ry="4.8" fill="#ffffff"/>
+      <circle cx="102.5" cy="107" r="3.8" fill="#231612"/>
+      <circle cx="102.5" cy="107" r="1.8" fill="#090605"/>
+      <circle cx="104" cy="105.5" r="1.3" fill="#ffffff"/>
+      <path d="M94 105.5 Q102 101 110 105.5" fill="none" stroke="#151216" stroke-width="2.2" stroke-linecap="round"/>
+
+      <ellipse cx="138" cy="107" rx="7" ry="4.8" fill="#ffffff"/>
+      <circle cx="137.5" cy="107" r="3.8" fill="#231612"/>
+      <circle cx="137.5" cy="107" r="1.8" fill="#090605"/>
+      <circle cx="139" cy="105.5" r="1.3" fill="#ffffff"/>
+      <path d="M130 105.5 Q138 101 146 105.5" fill="none" stroke="#151216" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Modern Rectangular Glasses -->
+    <g>
+      <rect x="87" y="98" width="29" height="19" rx="5" fill="url(#mh-n-lens)" stroke="#0f172a" stroke-width="2.8"/>
+      <rect x="124" y="98" width="29" height="19" rx="5" fill="url(#mh-n-lens)" stroke="#0f172a" stroke-width="2.8"/>
+      <path d="M116 106 Q120 104 124 106" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="81" y1="105" x2="87" y2="105" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="153" y1="105" x2="159" y2="105" stroke="#0f172a" stroke-width="2.6"/>
+      <!-- Subtle Specular Glare -->
+      <line x1="92" y1="112" x2="100" y2="101" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      <line x1="129" y1="112" x2="137" y2="101" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M120 108 L118 122 Q120 124.5 123 122" fill="none" stroke="#8f5a3c" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Mouth (dry slight smirk) -->
+    <path d="M111 138 Q121 141 130 137" fill="none" stroke="#6c392a" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

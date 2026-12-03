@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Sonia Diallo — Expression neutre">
+  <defs>
+    <linearGradient id="so-n-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a113b"/>
+      <stop offset="52%" stop-color="#6b1d5c"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="so-n-halo" cx="48%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="so-n-skin" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#a1603f"/>
+      <stop offset="60%" stop-color="#80462c"/>
+      <stop offset="100%" stop-color="#5c2f1c"/>
+    </linearGradient>
+    <linearGradient id="so-n-jacket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="60%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="so-n-phone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <clipPath id="so-n-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#so-n-frame)">
+    <!-- Vibrant Social / Creative Background -->
+    <rect width="240" height="240" fill="url(#so-n-bg)"/>
+    <circle cx="115" cy="100" r="98" fill="url(#so-n-halo)"/>
+    <!-- Subtle Floating Social Pills -->
+    <rect x="16" y="34" width="44" height="16" rx="8" fill="#ffffff" fill-opacity="0.14"/>
+    <circle cx="26" cy="42" r="4" fill="#fb7185" fill-opacity="0.7"/>
+    <rect x="34" y="40" width="18" height="4" rx="2" fill="#ffffff" fill-opacity="0.45"/>
+    <circle cx="204" cy="48" r="14" fill="#f472b6" fill-opacity="0.18"/>
+    <circle cx="212" cy="76" r="6" fill="#fde047" fill-opacity="0.32"/>
+
+    <!-- Voluminous Textured Afro / Curly Hair Back -->
+    <g fill="#19101a">
+      <circle cx="114" cy="76" r="46"/>
+      <circle cx="76" cy="86" r="24"/>
+      <circle cx="152" cy="84" r="24"/>
+      <circle cx="68" cy="112" r="20"/>
+      <circle cx="160" cy="110" r="20"/>
+      <circle cx="94" cy="52" r="22"/>
+      <circle cx="136" cy="52" r="22"/>
+    </g>
+    <!-- Violet Hair Rim Highlight -->
+    <path d="M78 52 Q114 28 150 52" fill="none" stroke="#c084fc" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Shoulders & Creative Cropped Jacket + Coral Tee -->
+    <path d="M28 244 C34 198 56 177 86 172 L114 182 L144 172 C172 177 192 198 198 244 Z" fill="url(#so-n-jacket)"/>
+    <!-- Coral Graphic Tee -->
+    <path d="M88 173 L114 234 L140 173 L130 169 L98 169 Z" fill="#fb7185"/>
+    <!-- Jacket Collar Detail -->
+    <path d="M82 173 L96 170 L106 218 L86 206 Z" fill="#7c3aed"/>
+    <path d="M146 173 L132 170 L122 218 L142 206 Z" fill="#5b21b6"/>
+
+    <!-- Neck -->
+    <path d="M101 148 L101 176 C101 182 127 182 127 176 L127 148 Z" fill="url(#so-n-skin)"/>
+    <path d="M101 150 Q114 164 127 150 L127 161 Q114 169 101 161 Z" fill="#3f1e10" fill-opacity="0.5"/>
+
+    <!-- Ears & Bold Gold Hoop Earrings -->
+    <ellipse cx="77" cy="116" rx="5.5" ry="9" fill="#8b4d31"/>
+    <ellipse cx="151" cy="116" rx="5.5" ry="9" fill="#7a4128"/>
+    <circle cx="75" cy="129" r="9" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+    <circle cx="153" cy="129" r="9" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+
+    <!-- Sculpted Face -->
+    <path d="M79 97 C79 70 94 56 114 56 C134 56 149 70 149 97 C149 126 135 154 114 156 C93 154 79 126 79 97 Z" fill="url(#so-n-skin)"/>
+    <!-- Warm Highlight & Cheek Glow -->
+    <ellipse cx="92" cy="122" rx="9" ry="5" fill="#f43f5e" fill-opacity="0.22"/>
+    <ellipse cx="136" cy="122" rx="9" ry="5" fill="#f43f5e" fill-opacity="0.22"/>
+    <path d="M84 106 C85 127 96 145 109 151" fill="none" stroke="#fed7aa" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Hairline Curls -->
+    <path d="M80 94 C84 74 97 64 114 63 C131 64 144 74 148 94 C142 78 130 70 114 70 C98 70 86 78 80 94 Z" fill="#19101a"/>
+
+    <!-- Eyebrows (expressive, modern arch) -->
+    <path d="M89 97 Q98 92 106 96" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M122 96 Q130 92 139 97" fill="none" stroke="#180d12" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Eyes (bright, alert, lively) -->
+    <g>
+      <ellipse cx="97" cy="108" rx="7.5" ry="5.8" fill="#ffffff"/>
+      <circle cx="98" cy="108" r="4.2" fill="#2b1710"/>
+      <circle cx="98" cy="108" r="2" fill="#0d0705"/>
+      <circle cx="99.8" cy="106.2" r="1.5" fill="#ffffff"/>
+      <path d="M88.5 106.5 Q97 100.5 105.5 106.5" fill="none" stroke="#12090d" stroke-width="2.6" stroke-linecap="round"/>
+
+      <ellipse cx="131" cy="108" rx="7.5" ry="5.8" fill="#ffffff"/>
+      <circle cx="130" cy="108" r="4.2" fill="#2b1710"/>
+      <circle cx="130" cy="108" r="2" fill="#0d0705"/>
+      <circle cx="131.8" cy="106.2" r="1.5" fill="#ffffff"/>
+      <path d="M122.5 106.5 Q131 100.5 139.5 106.5" fill="none" stroke="#12090d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M114 109 L111.5 121 Q114 124 117 121" fill="none" stroke="#5c2f1c" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Warm Confident Smile -->
+    <path d="M103 134 Q114 142 125 134" fill="none" stroke="#45141a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M106 138 Q114 143 122 138" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.65"/>
+
+    <!-- Smartphone Held in Hand (Signature Prop) -->
+    <g transform="translate(166, 140) rotate(8)">
+      <!-- Phone Glow -->
+      <ellipse cx="18" cy="34" rx="28" ry="38" fill="#38bdf8" fill-opacity="0.18"/>
+      <!-- Phone Body -->
+      <rect x="2" y="2" width="38" height="68" rx="8" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.8"/>
+      <!-- Glowing Screen -->
+      <rect x="6" y="7" width="30" height="58" rx="5" fill="url(#so-n-phone)"/>
+      <!-- Social UI Lines on Screen -->
+      <rect x="10" y="14" width="22" height="14" rx="3" fill="#ffffff" fill-opacity="0.35"/>
+      <rect x="10" y="33" width="16" height="4" rx="2" fill="#ffffff" fill-opacity="0.7"/>
+      <rect x="10" y="40" width="22" height="4" rx="2" fill="#ffffff" fill-opacity="0.5"/>
+      <!-- Hand & Fingers gripping phone -->
+      <path d="M-2 36 C-5 36 -5 46 4 46 L10 46 L10 36 Z" fill="#8b4d31"/>
+      <path d="M-3 48 C-6 48 -6 57 4 57 L10 57 L10 48 Z" fill="#7a4128"/>
+      <path d="M36 42 C44 42 46 56 36 62 L32 62 L32 42 Z" fill="#8b4d31"/>
+    </g>
+  </g>
+</svg>

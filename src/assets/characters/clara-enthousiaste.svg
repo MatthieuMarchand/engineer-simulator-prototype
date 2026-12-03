@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Clara Vasseur — Expression enthousiaste">
+  <defs>
+    <linearGradient id="cl-e-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b184f"/>
+      <stop offset="48%" stop-color="#8b2852"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="cl-e-halo" cx="50%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.62"/>
+      <stop offset="60%" stop-color="#fb923c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cl-e-skin" x1="30%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#f9d4ba"/>
+      <stop offset="65%" stop-color="#ebb491"/>
+      <stop offset="100%" stop-color="#d89470"/>
+    </linearGradient>
+    <linearGradient id="cl-e-hair" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#532b20"/>
+      <stop offset="50%" stop-color="#2f1612"/>
+      <stop offset="100%" stop-color="#1a0b0b"/>
+    </linearGradient>
+    <linearGradient id="cl-e-blazer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="55%" stop-color="#c2590a"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="cl-e-shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <clipPath id="cl-e-frame">
+      <rect width="240" height="240" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cl-e-frame)">
+    <!-- Radiant Festival Background -->
+    <rect width="240" height="240" fill="url(#cl-e-bg)"/>
+    <circle cx="120" cy="98" r="104" fill="url(#cl-e-halo)"/>
+    <!-- Celebratory Sparkles & Light Rays -->
+    <path d="M120 12 L120 34 M42 42 L58 58 M198 42 L182 58" stroke="#fef08a" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 80 L47 72 L50 80 L58 83 L50 86 L47 94 L44 86 L36 83 Z" fill="#fef08a" fill-opacity="0.75"/>
+    <path d="M192 70 L194 64 L196 70 L202 72 L196 74 L194 80 L192 74 L186 72 Z" fill="#fde68a" fill-opacity="0.8"/>
+    <circle cx="186" cy="116" r="4" fill="#fde047" fill-opacity="0.6"/>
+    <circle cx="54" cy="128" r="3" fill="#fda4af" fill-opacity="0.65"/>
+
+    <!-- Back Hair -->
+    <path d="M70 92 C62 126 63 158 74 174 C88 182 152 182 166 174 C177 158 178 126 170 92 C166 54 147 38 120 38 C93 38 74 54 70 92 Z" fill="url(#cl-e-hair)"/>
+
+    <!-- Shoulders & Blazer (slightly lifted energetic posture) -->
+    <path d="M36 244 C40 196 62 175 92 169 L120 179 L148 169 C178 175 200 196 204 244 Z" fill="url(#cl-e-blazer)"/>
+    <path d="M94 170 L120 223 L146 170 L135 165 L105 165 Z" fill="url(#cl-e-shirt)"/>
+    <path d="M92 169 L106 165 L119 215 L101 203 L86 193 Z" fill="#fbbf24"/>
+    <path d="M148 169 L134 165 L121 215 L139 203 L154 193 Z" fill="#9a3412"/>
+    <path d="M107 174 Q120 189 133 174" fill="none" stroke="#f59e0b" stroke-width="1.3"/>
+    <circle cx="120" cy="184" r="3" fill="#fde047"/>
+
+    <!-- Neck -->
+    <path d="M106 146 L106 172 C106 178 134 178 134 172 L134 146 Z" fill="url(#cl-e-skin)"/>
+    <path d="M106 148 Q120 162 134 148 L134 159 Q120 167 106 159 Z" fill="#b46b4b" fill-opacity="0.4"/>
+
+    <!-- Ears & Hoops -->
+    <ellipse cx="81" cy="113" rx="6" ry="10" fill="#e8ab87"/>
+    <ellipse cx="159" cy="113" rx="6" ry="10" fill="#e0a07c"/>
+    <circle cx="80" cy="123" r="4" fill="none" stroke="#fde047" stroke-width="1.8"/>
+    <circle cx="160" cy="123" r="4" fill="none" stroke="#fde047" stroke-width="1.8"/>
+
+    <!-- Face -->
+    <path d="M83 94 C83 66 99 52 120 52 C141 52 157 66 157 94 C157 124 142 153 120 155 C98 153 83 124 83 94 Z" fill="url(#cl-e-skin)"/>
+    <ellipse cx="96" cy="120" rx="10" ry="6" fill="#fb7185" fill-opacity="0.32"/>
+    <ellipse cx="144" cy="120" rx="10" ry="6" fill="#fb7185" fill-opacity="0.32"/>
+
+    <!-- Raised Joyful Eyebrows -->
+    <path d="M93 92 Q103 86 112 91" fill="none" stroke="#2d1512" stroke-width="3" stroke-linecap="round"/>
+    <path d="M128 91 Q137 86 147 92" fill="none" stroke="#2d1512" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Bright Sparkling Eyes (smiling cheeks) -->
+    <g>
+      <path d="M95 107 Q103 99 111 107 Q103 111 95 107 Z" fill="#ffffff"/>
+      <circle cx="103.5" cy="106" r="4.3" fill="#3b2219"/>
+      <circle cx="103.5" cy="106" r="2.1" fill="#120907"/>
+      <circle cx="105.5" cy="104.2" r="1.6" fill="#ffffff"/>
+      <path d="M94 106.5 Q103 98.5 112 106.5" fill="none" stroke="#24100d" stroke-width="2.6" stroke-linecap="round"/>
+
+      <path d="M129 107 Q137 99 145 107 Q137 111 129 107 Z" fill="#ffffff"/>
+      <circle cx="136.5" cy="106" r="4.3" fill="#3b2219"/>
+      <circle cx="136.5" cy="106" r="2.1" fill="#120907"/>
+      <circle cx="138.5" cy="104.2" r="1.6" fill="#ffffff"/>
+      <path d="M128 106.5 Q137 98.5 146 106.5" fill="none" stroke="#24100d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M120 105 L117.5 119 Q120 121.5 123 119" fill="none" stroke="#b97352" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Big Radiant Smile -->
+    <path d="M104 129 Q120 146 136 129 Q120 132 104 129 Z" fill="#7f1d1d"/>
+    <path d="M106 130 Q120 133 134 130 Q131 135 120 135 Q109 135 106 130 Z" fill="#ffffff"/>
+    <path d="M104 129 Q120 146 136 129" fill="none" stroke="#9f3e3b" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Front Hair -->
+    <path d="M77 94 C77 60 96 40 124 40 C150 40 164 58 163 96 C158 74 144 62 128 60 C112 70 95 77 83 94 Z" fill="url(#cl-e-hair)"/>
+    <path d="M98 50 C114 46 134 48 146 59" fill="none" stroke="#8c4c36" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.65"/>
+  </g>
+</svg>
